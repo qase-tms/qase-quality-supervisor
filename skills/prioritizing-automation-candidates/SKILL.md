@@ -50,7 +50,7 @@ skill's directory (`../../references/qql.md`).
 This version does not read the automation repository. Take what the user tells you
 about it as automation context (existing page objects, fixtures, covered flows).
 
-Tool names below are bare (`qql_search`, `qase_get`, `qase_api`); your client prefixes
+Tool names below are bare (`qql_search`, `qase_get`, `qase_list`); your client prefixes
 them with the Qase MCP server's name. A tool named here may not be loaded yet: some
 clients load only part of a long tool list and keep the rest behind their own tool
 search. Find it with that search before concluding it is unavailable.
@@ -69,9 +69,9 @@ SELECT (isAutotest, COUNT(id), MAX(started)) entity = "run" and project = "CODE"
 ```
 
 No manual runs (`isAutotest` false) in 12 months → confirm with one REST count, since a
-person can also post results into a reporter's run: `GET /v1/result/{CODE}` with
-`from_end_time` 12 months back (from today), `api=0`, `limit=1`. `filtered` 0 →
-**Exit: no data** (below). Manual runs exist → continue, whatever `api=0` says: results
+person can also post results into a reporter's run: `qase_list` with `entity: "result"`,
+`filters: {from_end_time: <12 months back>, api: false}`, `limit: 1`. `total` 0 →
+**Exit: no data** (below). Manual runs exist → continue, whatever `api: false` says: results
 marked through MCP are API results in a manual run.
 
 ### 0.2 Ask once, before collecting data
@@ -143,9 +143,10 @@ scope runs (1.4):
 1. Manual runs in the window: QQL `entity = "run" and project = "CODE" and isAutotest =
    false and started >= now("-90d")` (plus the scope filter), paged. Drop runs whose
    stats show every case untested.
-2. Their cases: `GET /v1/run/{CODE}/{id}` with `include=cases` per run, or page
-   `GET /v1/run/{CODE}` with `include=cases` and `from_start_time` (unix) when there are
-   many, keeping only the manual run IDs.
+2. Their cases: `qase_get` with `entity: "run"`, the run ID and `include: "cases"` per
+   run, or page `qase_list` with `entity: "run"`, `include: "cases"`, `fields: ["id",
+   "cases"]` and `filters: {from_start_time: <unix>}` when there are many, keeping only
+   the manual run IDs.
 3. Executions per case = number of runs it appears in (distinct per run).
 
 State in the report that frequency came from run case lists: counted per run, untested
@@ -237,7 +238,7 @@ coverage stay at 30 min. If it still has none, it takes the project median like 
 interval.
 
 Data source: QQL compact result rows in QQL mode. In REST mode, the manual results of
-the scope runs: `GET /v1/result/{CODE}` with `run` = the manual run IDs, no `api` filter, paged
+the scope runs: `qase_list` with `entity: "result"`, `filters: {run: "<manual run IDs>"}`, no `api` filter, paged
 (`run_id`, `author_uuid`, `end_time`). Intervals need every result of a run, not only
 the shortlisted cases.
 
@@ -283,9 +284,9 @@ Sort by `H`, compute cumulative share, and shortlist the logical tests covering 
 manual time — including the test that crosses 80% — at most 50. Report the Pareto shape
 ("12% of manual tests take 80% of manual time") — often the headline by itself.
 
-Verify the shortlist through REST in both modes: `GET /v1/result/{CODE}` with the
-shortlist's `case_id` list, `from_end_time`, the scope's run IDs in `run` (when a scope
-is set), **no `api` filter**:
+Verify the shortlist through REST in both modes: `qase_list` with `entity: "result"` and
+`filters` holding the shortlist's `case_id` list, `from_end_time`, the scope's run IDs in
+`run` (when a scope is set), **no `api` filter**:
 
 A result is **manual work** when it was marked in the UI (`is_api_result: false`) **or**
 it sits in a manual run (`isAutotest = false`): a team that marks cases through an MCP
@@ -294,10 +295,10 @@ run (`isAutotest = true`) is a reporter's.
 
 - Recompute executions from manual-work results with the 1.1 rules — in REST mode this
   replaces the run-case-list counts, which include untested assignments. Counts are
-  enough: read `filtered` with `limit=1` per split (scope runs vs automated runs)
+  enough: read `total` with `limit: 1` per split (scope runs vs automated runs)
   rather than paging rows. If the total for the shortlist matches the count from 1.1,
   the per-test counts stand; otherwise split the list in halves until it matches, and
-  page the rows of a mismatched test to apply the status rules (`filtered` counts
+  page the rows of a mismatched test to apply the status rules (`total` counts
   every status). `t` stays from 1.4: an interval needs the neighbouring results, which
   a `case_id` filter doesn't return.
 - A test with **no** manual-work results left was not run by a person: drop it, then
@@ -414,7 +415,7 @@ them; a test that fails is earning its keep.
 
 Put a test in the **Critical** band when its
 priority is High or its severity is Blocker or Critical (numbers in the reference;
-custom options by name from `/v1/system_field`); everything else is **Standard**. Every ranked list below shows
+custom options by name from `qase_list` with `entity: "system_field"`); everything else is **Standard**. Every ranked list below shows
 Critical first, then Standard, and states this in the header. If the user asks for pure
 savings order, drop the bands.
 
@@ -566,14 +567,14 @@ automated" and tag them (for example `qs-automation-candidate-2026Q4`) so a re-r
 90 days can measure realised savings. For a logical test, ask whether to mark every
 clone or only the representative.
 
-Then `qase_case_upsert` per case with `automation` and `tags`; read the case's current
+Then `qase_case_update` per case with `automation` and `tags`; read the case's current
 tags first and send them along, so none are lost.
 
 Never set a case to "Automated": API results don't prove a reporter runs it.
 
 ## Guardrails
 
-- Analysis is read-only. `qase_api` with `GET` only.
+- Analysis is read-only: `qql_search`, `qase_get` and `qase_list` only.
 - Write only "To be automated" and tags, only on approved cases. Never delete.
 - Never invent effort hours or a maintenance share. Use the team's, or show no ROI.
 - An empty window or a missing QQL plan is "no data", never "no candidates".

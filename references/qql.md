@@ -167,8 +167,8 @@ documented casing.
 ## Enum values
 
 Enum options are **workspace configuration** — an admin can change them, and
-they are not exposed by any core tool. `GET /v1/system_field` via `qase_api`
-returns the workspace's real options. The values below are the defaults;
+they differ per workspace. `qase_list` with `entity: "system_field"` returns the
+workspace's real options. The values below are the defaults;
 verify before relying on an unusual one, and never invent a value.
 
 | Field | Values |
@@ -326,8 +326,8 @@ held. Where 17 open blocker+critical defects existed, QQL returned 9; where thre
 existed, it returned none.
 
 **So don't treat either source as canonical.** Take defects from REST
-(`GET /v1/defect/{code}`, paging and tallying `severity` from the rows, since
-the severity filter is ignored there). Take execution counts from run `stats`.
+(`qase_list` with `entity: "defect"`, paging and tallying `severity` from the rows,
+since the list endpoint does not filter by severity). Take execution counts from run `stats`.
 Use QQL for what it is uniquely good at — filtering and aggregating by field.
 When a conclusion rests on a number, check it the other way and report any
 disagreement instead of resolving it silently.
@@ -337,10 +337,10 @@ QQL aggregates return them as **integers**.
 
 ## Aggregates available outside QQL
 
-Some numbers are cheaper or only available through REST (`qase_api`):
+Some numbers are cheaper or only available through the REST lists (`qase_list`):
 
-- `GET /v1/suite/{code}` returns `cases_count` per suite — empty and thin
-  suites without a query per suite. Paginate: `limit` 100.
+- `qase_list` with `entity: "suite"` returns `cases_count` per suite — empty and thin
+  suites without a query per suite. Page with `next_offset`; `limit` is at most 100.
 - Run entities carry `stats.statuses` (counts per status), `time_spent`, and
   `elapsed_time` — a run's pass rate without fetching a single result row.
-- `GET /v1/system_field` returns the workspace's real enum options.
+- `qase_list` with `entity: "system_field"` returns the workspace's real enum options.

@@ -3,6 +3,27 @@
 All notable changes to this project are documented in this file. The format
 follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [0.5.0] - Unreleased
+
+### Changed
+- **Skills use the Qase MCP 3.4 tools.** Every read that went through the raw
+  `qase_api` escape hatch — run, defect, result, suite, case, project and system field
+  lists — now goes through `qase_list`, which reads the same REST list endpoints,
+  returns newest first and reports the filtered count as `total`. Case and suite
+  writes use `qase_case_create`, `qase_case_update` and `qase_suite_create` instead of
+  the `*_upsert` tools. The server deprecated `qase_api` and the upserts in 3.4.0;
+  they stop working in 4.0.0 (2026-12-14). Requires Qase MCP 3.4.1 or later, which
+  fixes the `api` result filter and adds `include` to run lists.
+- **No more "activate it first" advice.** Every Qase MCP tool has been listed from the
+  first request since server 3.0; the agent and the coverage skill no longer tell the
+  model to activate `qase_case_bulk_create` through `qase_discover_tools`.
+- **Muting is UI-only.** The flakiness skill no longer says quarantine needs
+  `qase_api`: the Qase API ignores `is_muted` on a case update, so it tells the user
+  to mute in the UI.
+- **Evals** list the 3.4 tools, mock `qase_list` for the triage, pulse, release and
+  coverage cases, and forbid `qase_case_create` / `qase_case_update` where they
+  forbade the upsert.
+
 ## [0.4.6] - 2026-11-26
 
 ### Added
