@@ -311,7 +311,7 @@ which is the part that degrades.
 ├── scripts/
 │   ├── verify-plugin.sh    # local verification (also run by CI)
 │   ├── check-version-sync.sh  # asserts every copy of the version agrees
-│   ├── set-version.sh      # bumps all four copies in one command
+│   ├── set-version.sh      # bumps all five copies in one command
 │   ├── build-openai-package.sh  # the ZIP for the OpenAI plugin directory
 │   └── release-notes.sh    # extracts a version's CHANGELOG section for a release
 ├── skills/
@@ -324,6 +324,7 @@ which is the part that degrades.
 │   ├── linking-test-cases/              # + references/ (one reporter-syntax file per ecosystem)
 │   └── prioritizing-automation-candidates/  # + references/data-sources.md (verified QQL and REST forms)
 ├── tests/
+│   ├── run-evals.sh        # the eval suite (see docs/evals.md); kept here, it is not for users
 │   ├── test-branding.sh
 │   ├── test-hook-coverage.sh
 │   ├── test-hook-parity.sh

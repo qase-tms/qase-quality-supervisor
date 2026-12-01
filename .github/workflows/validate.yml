@@ -112,7 +112,7 @@ jobs:
           changed="$(git diff --name-only "$BASE...$HEAD")"
           printf 'Changed in this pull request:\n%s\n\n' "$changed"
 
-          if printf '%s\n' "$changed" | grep -qE '^(skills|commands|agents|hooks|evals|references)/|^\.claude-plugin/|^\.mcp\.json$|^scripts/run-evals\.sh$|^\.github/workflows/validate\.yml$'; then
+          if printf '%s\n' "$changed" | grep -qE '^(skills|commands|agents|hooks|evals|references)/|^\.claude-plugin/|^\.mcp\.json$|^tests/run-evals\.sh$|^\.github/workflows/validate\.yml$'; then
             echo "any=true" >> "$GITHUB_OUTPUT"
             echo "A behaviour-relevant path changed; the eval suite will run."
           else
@@ -160,9 +160,9 @@ jobs:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
         run: |
           if [ "${{ github.event.inputs.scope }}" = "full" ]; then
-            bash scripts/run-evals.sh
+            bash tests/run-evals.sh
           else
-            bash scripts/run-evals.sh --smoke
+            bash tests/run-evals.sh --smoke
           fi
 
       # A red check says the suite failed; this says which case fell over and
