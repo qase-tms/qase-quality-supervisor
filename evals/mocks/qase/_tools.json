@@ -246,6 +246,10 @@
             "items": {
               "type": "string"
             }
+          },
+          "include": {
+            "description": "Related records to embed: \"cases\" for run, \"external_issues\" for case",
+            "type": "string"
           }
         },
         "required": [
