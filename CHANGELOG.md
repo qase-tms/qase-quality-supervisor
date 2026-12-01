@@ -23,6 +23,10 @@ follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - **Evals** list the 3.4 tools, mock `qase_list` for the triage, pulse, release and
   coverage cases, and forbid `qase_case_create` / `qase_case_update` where they
   forbade the upsert.
+- **The eval runner lives in `tests/`.** `scripts/run-evals.sh` starts a second
+  Claude Code with `--allow-tools Write Edit Bash`, which the Claude plugin directory
+  allows only in CI files and in `tests/` or `evals/`. It is now `tests/run-evals.sh`;
+  CI and `docs/evals.md` call it there.
 
 ## [0.4.6] - 2026-11-26
 
