@@ -49,7 +49,7 @@ search before concluding it is unavailable.
 - `qql_search` — the case inventory, in batches.
 - `qase_get` — steps and preconditions of shortlisted candidates; existence and live
   `automation` before any write; `updated` after a write.
-- `qase_case_upsert` — set `automation` on one case at a time (there is no bulk
+- `qase_case_update` — set `automation` on one case at a time (there is no bulk
   update). Only in step 10.
 - `qase_case_bulk_create` — create cases for tests the user chose to create them for.
   Only in step 10.
@@ -425,7 +425,7 @@ Then:
    and write their new IDs into code as in step 9. First drop any `create` row whose
    test already carries an ID in code — a case created twice can never be deleted;
    report the row instead.
-2. Set `automation` with `qase_case_upsert`, **one case per call**, only the
+2. Set `automation` with `qase_case_update`, **one case per call**, only the
    `automation` field.
 3. **Re-read every case you wrote with `qase_get`** and keep its `updated`. Your own
    write changes `updated`, so a value taken before the write would make the next

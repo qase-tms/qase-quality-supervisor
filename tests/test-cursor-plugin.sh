@@ -53,8 +53,9 @@ g = guards[0] if guards else {}
 check(g.get("failClosed") is True, "the guard fails closed")
 
 deletes = ["case", "suite", "run", "result", "defect", "plan", "milestone", "environment",
-           "shared_step", "project", "custom_field", "attachment", "review"]
-keep = ["qase_case_upsert", "qase_api", "qql_search", "qase_get", "delete_branch", "delete_file"]
+           "shared_step", "project", "custom_field", "attachment", "review", "shared_parameter"]
+keep = ["qase_case_upsert", "qase_case_update", "qase_list", "qase_project_access_revoke", "qase_api",
+        "qql_search", "qase_get", "delete_branch", "delete_file"]
 # Undocumented whether Cursor searches or full-matches, and whether the name
 # carries its MCP: prefix, so the pattern has to work every way.
 pat = re.compile(g.get("matcher", "^$"))

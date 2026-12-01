@@ -55,8 +55,7 @@ their own AI client session.
 The skills read: project metadata, suites, milestones, test cases (titles,
 descriptions, priority, severity, automation state), runs and their statistics,
 results (status, stacktrace, duration), and defects. They do this through MCP
-tools — `qase_project_context`, `qql_search`, `qase_get`, and `qase_api` for
-endpoints the typed tools don't cover.
+tools — `qase_project_context`, `qql_search`, `qase_get` and `qase_list`.
 
 `reporting-quality-pulse` additionally reads the project's **user list** (names,
 titles, and the ids on runs, defects, and cases) to name who was active in the
@@ -81,7 +80,7 @@ later runs, is committed or kept local (gitignored) at the user's choice. Only a
 the user confirms the mapping does it edit test files — adding the case-ID marker and
 its import, nothing else — and, each asked about first, create cases
 (`qase_case_bulk_create`) and set a linked case's `automation` to Automated
-(`qase_case_upsert`). It never deletes, installs a reporter, runs the tests, or
+(`qase_case_update`). It never deletes, installs a reporter, runs the tests, or
 commits. The code stays on the machine: the only code-derived text that reaches Qase
 is the title and steps of a case the user chose to create from a test. These gates
 are prompt-level, like the other write gates; the destructive-call guards below
@@ -99,7 +98,7 @@ the query responses it reads to scratch files and runs its arithmetic (working-t
 intervals, medians, ROI) over them in a script the model writes, so that no figure is
 estimated in its head. The script reads only those files and sends nothing anywhere.
 Its one Qase write, offered after the report and run only on a yes, sets the selected
-cases to "To be automated" and adds a tag (`qase_case_upsert`); it never marks a case
+cases to "To be automated" and adds a tag (`qase_case_update`); it never marks a case
 Automated.
 
 Apart from these and `linking-test-cases` above, no other skill writes to disk.
@@ -126,10 +125,11 @@ more through this plugin than through the product.
 
 ## Write paths, and how they are gated
 
-Writes the skills may propose: `qase_case_upsert`, `qase_case_bulk_create`,
-`qase_suite_upsert`, `qase_defect_upsert`, `qase_triage_defect`,
-`qase_result_record`, `qase_regression_run`, `qase_run_upsert`,
-`qase_milestone_upsert`, `qase_ci_report`, `qase_external_issue_link`.
+Writes the skills may propose: `qase_case_create`, `qase_case_update`,
+`qase_case_bulk_create`, `qase_suite_create`, `qase_defect_create`,
+`qase_triage_defect`, `qase_result_record`, `qase_regression_run`,
+`qase_run_create`, `qase_milestone_create`, `qase_ci_report`,
+`qase_external_issue_link`.
 
 Every skill requires the user to approve before any of them runs, and each states
 so in its guardrails. Bulk writes additionally require showing a sample first.

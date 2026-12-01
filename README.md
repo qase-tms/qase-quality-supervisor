@@ -164,16 +164,13 @@ The skills expect **MCP server 2.1.1 or newer**. Earlier versions ship broken QQ
 examples in the tool schema — which the model copies and the API rejects — and,
 before 2.1.0, a `qase_triage_defect` that reported linking it never performed.
 
-> The skills are written against the consolidated Qase MCP tool surface
-> (`qase_project_context`, `qql_search`, `qase_get`, `qase_case_upsert`,
-> `qase_triage_defect`, `qase_regression_run`, `qase_ci_report`,
-> `qase_defect_upsert`, `qase_result_record`, `qase_discover_tools`,
-> `qase_suite_upsert`, `qase_run_upsert`, `qase_api`, plus `qql_help`). Non-core
-> tools — among them `qase_case_bulk_create`, `qase_milestone_upsert`, and
-> `qase_external_issue_link` — must be activated on demand via
-> `qase_discover_tools`, or the call fails as an unknown tool. That split belongs
-> to the server and can move with a server release; it was last verified on
-> 2026-08-18.
+> The skills are written against the Qase MCP 3.4 tool surface: reads through
+> `qase_project_context`, `qase_get`, `qase_list`, `qql_search` and `qql_help`;
+> writes through the `_create` / `_update` tools (`qase_case_create`,
+> `qase_case_update`, `qase_suite_create`, …), `qase_case_bulk_create`,
+> `qase_result_record`, `qase_triage_defect`, `qase_regression_run` and
+> `qase_ci_report`. They do not use `qase_api` or the `*_upsert` tools, which the
+> server deprecated in 3.4.0 and removes after 4.0.0.
 
 ## Design principles
 

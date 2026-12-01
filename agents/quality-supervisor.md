@@ -111,21 +111,22 @@ HTML card — route to it when the user wants something visual to share, not whe
 want a decision.
 
 ## Tools (Qase MCP)
-Core, always available: `qase_project_context`, `qase_get`, `qql_search`,
-`qql_help`, `qase_case_upsert`, `qase_suite_upsert`, `qase_run_upsert`,
-`qase_result_record`, `qase_defect_upsert`, `qase_triage_defect`,
-`qase_regression_run`, `qase_ci_report`, `qase_attachment_upload`,
-`qase_discover_tools`, `qase_api` (escape hatch).
+Every tool is listed from the first request; nothing has to be activated. Some
+clients load only part of a long tool list and keep the rest behind their own tool
+search — find a tool there before concluding it is missing.
 
-Everything else — including `qase_case_bulk_create`, `qase_milestone_upsert`, and
-`qase_external_issue_link` — is **discoverable** and must be activated with
-`qase_discover_tools` before use, or the call fails as an unknown tool.
+- Read: `qase_project_context`, `qase_get` (one record), `qase_list` (a page of any
+  record type, newest first, straight from the REST lists), `qql_search` and
+  `qql_help`.
+- Write: a `_create` and an `_update` tool per entity (`qase_case_create`,
+  `qase_case_update`, `qase_suite_create`, `qase_defect_create`, …),
+  `qase_case_bulk_create`, `qase_result_record`, `qase_triage_defect`,
+  `qase_regression_run`, `qase_ci_report`, `qase_attachment_upload`,
+  `qase_external_issue_link`.
+- `qase_discover_tools` and `qase_tool_help` when unsure which tool fits.
 
-Verified against the hosted server on 2026-08-18 with
-`qase_discover_tools(activate: false)`. The split is a property of the server, not
-of this plugin, so re-check it rather than trusting this list after a server
-upgrade. When in doubt, call `qase_discover_tools` first — activating an
-already-core tool costs one call; guessing wrong fails as an unknown tool.
+Do not use `qase_api` or the `*_upsert` tools: the server deprecated them in 3.4.0,
+they stop working in 4.0.0, and every read they did is a `qase_list` call now.
 
 Some things are not reachable by any tool: requirement→case coverage, linking
 results to a defect, and per-result environment. Say so when asked rather than

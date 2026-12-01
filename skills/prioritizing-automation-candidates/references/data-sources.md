@@ -57,27 +57,33 @@ Sorted by run, each row carries what the working-time intervals need (run, autho
 `count_id` above 1 means identical rows (bulk submission, same second). `status` comes
 back as a number: 0 Untested, 1 Passed, 2 Failed, 3 Blocked, 4 Retest, 5 Skipped,
 6 Deleted, 7 In progress, 8 Invalid; higher IDs are workspace statuses (read
-`GET /v1/system_field`, `result_status`). The row carries no API flag, so it cannot
+`qase_list` with `entity: "system_field"`, `result_status`). The row carries no API flag, so it cannot
 replace the REST check for API results.
 
 ## REST recipes (both modes)
 
-### Results — `GET /v1/result/{CODE}` via `qase_api`
+### Results — `qase_list` with `entity: "result"`
+
+Pass the parameters below in `filters`. `qase_list` returns the newest results first;
+`order: "oldest"` reverses it.
 
 | Param | Format | Notes |
 |---|---|---|
 | `from_end_time` | `"2026-08-19 00:00:00"` | Unix timestamps and bare dates are rejected ("Data is invalid") |
-| `api` | `"0"` manual / `"1"` posted through the API | `"false"` / `"true"` are rejected |
+| `api` | `false` manual / `true` posted through the API | A boolean; the tool sends it as the `0` / `1` the API requires |
 | `case_id` | `"557,558,559"` | Comma list works — verify a shortlist in a few calls |
 | `run` | `"549,552"` | Comma list |
-| `limit` / `offset` | max 100 / offset ≤ ~100,000 | Sorted by `end_time` ascending |
+| `limit` / `offset` | max 100 / offset ≤ 100,000 | Top-level arguments, not filters; continue with the returned `next_offset` |
 
-- `total` is capped (it reads 100,100 on large projects). Use `filtered` as the count.
+- `total` is the count matching the filters. The API caps it on large projects
+  (100,100 has been seen), and `qase_list` refuses newest-first past 100,000 records:
+  narrow by `run`, `case_id` or `from_end_time` first.
 - A `limit=1` count can time out on a project with heavy reporter traffic (seen at an
   exact 90-day boundary, fine a day later). Shift the start by a day and retry once.
-- `api=1`, `limit=1` with up to 100 case IDs in `case_id` answers "were API results
-  posted for any of these?" in one fast call. Read `filtered`, not rows: rows are
-  30–50 KB per 100 (steps, stack traces, signed attachment URLs).
+- `api: true`, `limit: 1` with up to 100 case IDs in `case_id` answers "were API results
+  posted for any of these?" in one fast call. Read `total`, not rows: rows are
+  30–50 KB per 100 (steps, stack traces, signed attachment URLs), and `qase_list` cuts a
+  page at about 50 KB (`truncated: true`).
 - `is_api_result: true` means the result came through the API — a reporter, but also
   an MCP client, a script or an importer. It does not prove the case is automated.
   A manual run (`isAutotest = false`) whose results are marked through MCP holds only
@@ -85,19 +91,19 @@ replace the REST check for API results.
 
 Collect demand by run, not by the `api` flag: pass the manual run IDs in `run`. On a
 project with heavy automation one day can hold 25,000 reporter results, so never page
-results without a `run` or `api` filter. `api=0` alone misses manual runs marked
+results without a `run` or `api` filter. `api: false` alone misses manual runs marked
 through MCP or a script, whose results are all `is_api_result: true`.
 
 Each row: `hash, run_id, case_id, status, is_api_result, time_spent_ms, end_time,
 author_uuid`, optional `steps` (per-step statuses), `comment`, `attachments`.
 `case_id` can be missing on reporter results that were never linked to a case.
 
-### Runs — `GET /v1/run/{CODE}`
+### Runs — `qase_list` with `entity: "run"`
 
 - `from_start_time` takes a **unix timestamp** (unlike results).
-- `include=cases` adds `cases`: one entry **per result**, so a case ID repeats for
+- `include: "cases"` adds `cases`: one entry **per result**, so a case ID repeats for
   retests and parameter rows. Count distinct IDs per run for "runs per case".
-- One run: `GET /v1/run/{CODE}/{id}` with `include=cases`. The list endpoint has no
+- One run: `qase_get` with `entity: "run"`, the ID and `include: "cases"`. The list endpoint has no
   manual/automated filter; get manual run IDs from QQL
   `entity = "run" and isAutotest = false` (works even when result QQL doesn't).
 - Run case lists are the cheap frequency source: 100 runs per call versus 100 results
@@ -169,7 +175,7 @@ disagree.
   run `status` 0 In Progress, 1 Passed, 2 Aborted, 3 Failed.
 - A workspace can add its own priority, severity and result-status options (seen:
   severity 7 "New-2", 8 "custom"). For labels beyond the built-ins read
-  `GET /v1/system_field` and map by option `id`.
+  `qase_list` with `entity: "system_field"` and map by option `id`.
 
 ## Field semantics that are easy to get wrong
 

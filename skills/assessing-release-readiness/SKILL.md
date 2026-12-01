@@ -43,7 +43,7 @@ GO.
 - A **project code** and a **release scope**. If the user hasn't named one, ask
   which milestone, plan, or runs define the release — do not default to the whole
   project.
-- QQL access (Teams/Enterprise), plus `qase_api` for cross-checks.
+- QQL access (Teams/Enterprise), plus `qase_list` for REST cross-checks.
 
 ## Tools
 
@@ -53,7 +53,7 @@ search before concluding it is unavailable.
 
 - `qase_project_context` — project, milestones, environments. Call first.
 - `qql_search` — scope resolution, defects, flaky cases.
-- `qase_api` — run listings and stats, and the REST cross-check in step 6.
+- `qase_list` — run listings with stats, defects, and the REST cross-check in step 6. It reads the REST list endpoints, not the QQL index.
 - Delegate depth: `analyzing-test-coverage` for untested scope,
   `analyzing-test-flakiness` for stability risk.
 
@@ -143,16 +143,17 @@ QQL is accurate on defects it has indexed — verified with freshly created ones
 where every count and severity filter matched REST exactly. The problem is that a
 real project's blockers are usually not fresh.
 
-Get the truth from REST via `qase_api`:
+Get the truth from REST via `qase_list`:
 
 ```
-GET /v1/defect/{code}                 → total defects (is tracking used at all?)
-GET /v1/defect/{code}?status=open     → read `filtered` for the open count
+qase_list {entity: "defect", code, limit: 1}                               → `total`: defects at all (is tracking used?)
+qase_list {entity: "defect", code, filters: {status: "open"}, limit: 100}  → `total`: the open count
 ```
 
-Page the open list (`limit=100`, `offset`) and tally `severity` from the rows.
-REST does **not** filter by severity — the parameter is ignored — but every row
-carries it, so tally client-side. Note the representations differ: REST returns
+`total` is the count matching the filters. Page the open list with `offset` set to
+the returned `next_offset` and tally `severity` from the rows. The list endpoint
+does **not** filter by severity — `qase_list` refuses a `severity` filter for
+defects — but every row carries it, so tally client-side. Note the representations differ: REST returns
 severity as a **string** (`"blocker"`, `"critical"`, `"undefined"`), while QQL
 aggregates return it as an integer.
 
@@ -199,8 +200,8 @@ execution from the runs (step 2), defects from REST (step 4), and verify anythin
 a decision rests on:
 
 ```
-GET /v1/run/{code}?limit=100          → runs and their stats
-GET /v1/result/{code}?run={id}&status=failed   → read `filtered`, not `total`
+qase_list {entity: "run", code, limit: 100}                                      → runs and their stats, newest first
+qase_list {entity: "result", code, filters: {run: "<id>", status: "failed"}}     → `total` is the failed count for that run
 ```
 
 If the two sources disagree, **report the disagreement as part of the finding**

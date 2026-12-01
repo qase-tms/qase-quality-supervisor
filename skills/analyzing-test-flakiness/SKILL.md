@@ -55,9 +55,10 @@ search before concluding it is unavailable.
 - `qase_project_context` — project metadata. Call first.
 - `qql_search` — every step below. Use aggregation, not row fetching.
 - `qase_get` — detail on a specific case once you have IDs worth explaining.
-- `qase_case_upsert` — set `is_flaky: true` on confirmed flakes (write step,
+- `qase_case_update` — set `is_flaky: true` on confirmed flakes (write step,
   needs approval).
-- `qase_api` — for anything QQL can't reach (see Limits below).
+- `qase_list` — result and run rows straight from REST, for anything QQL can't
+  reach or when the search index lags.
 
 ## Workflow
 
@@ -195,7 +196,7 @@ project-wide truth.
 
 ### 7. Write back (only after explicit approval)
 
-`qase_case_upsert` with `is_flaky: true` marks a case flaky in Qase natively.
+`qase_case_update` with `is_flaky: true` marks a case flaky in Qase natively.
 Prefer this over adding a tag: it feeds Qase's own reporting and makes the
 `isFlaky` query useful for everyone afterwards.
 
@@ -211,9 +212,9 @@ Show the list and get a yes first. Report the case IDs you changed.
   IDs; it does not run anything. Re-running N times to confirm flakiness is a
   CI or Playwright MCP job. You may create the run and hand it off — but never
   imply you confirmed flakiness by executing it.
-- **Muting is not exposed.** QQL can read `isMuted`, but `qase_case_upsert`
-  cannot set it. True quarantine needs `qase_api`, or the user does it in the
-  UI. Recommend quarantine, and be clear about which of the two you mean.
+- **Muting is UI-only.** QQL can read `isMuted`, but the Qase API cannot set it:
+  the case update endpoint silently ignores `is_muted` (checked against the live
+  API). Recommend quarantine and tell the user to mute the case in the Qase UI.
 - **Aggregation sees counts, not sequence.** See step 4.
 
 ## Guardrails
