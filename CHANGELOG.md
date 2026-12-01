@@ -3,7 +3,7 @@
 All notable changes to this project are documented in this file. The format
 follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
-## [0.5.0] - Unreleased
+## [0.5.0] - 2026-12-01
 
 ### Changed
 - **Skills use the Qase MCP 3.4 tools.** Every read that went through the raw
