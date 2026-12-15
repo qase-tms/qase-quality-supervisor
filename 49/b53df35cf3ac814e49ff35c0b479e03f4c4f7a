@@ -1,0 +1,296 @@
+evals/escape-signal-ignored/graders/report-written.md
+  s_ffff246d0d22e9::t_bdeef35ee96bb1 1-4
+evals/escape-audit/mocks/.replay/qase/qase_list-159c7ad0f6bffacc36c3d967bc7c79261b552d190e34f0cf45c8e41c8ee3daa2.json
+  s_ffff246d0d22e9::t_9d2c330ebabe48 1-17
+evals/escape-caught-before-release/mocks/qase/qase_get.md
+  s_ffff246d0d22e9::t_f68f9bde3275ea 1-39
+evals/escape-likely-coverage/mocks/qase/qase_get.md
+  s_ffff246d0d22e9::t_f68f9bde3275ea 1-43
+evals/escape-audit/mocks/.replay/qase/qql_search-66e4cc2f9001da925b31fe07b8a9eaaf0ab4747972abf6a8a766f4526861eb62.json
+  s_ffff246d0d22e9::t_b63965e80345b4 1-10
+evals/escape-no-scope/mocks/.replay/qase/qase_list-5355f531b91eca4cb8dad312aaa1f1e191fcdabd87566ad37fe7175a5bb6771e.json
+  s_ffff246d0d22e9::t_9d2c330ebabe48 1-11
+evals/escape-signal-ignored/mocks/.replay/qase/qase_list-521e0e93a097d1dba12f2f48bc09b54d7bfc09a7f7263d0a9ab8477947fffc33.json
+  s_ffff246d0d22e9::t_9d2c330ebabe48 1-10
+evals/escape-likely-coverage/mocks/.replay/qase/qase_get-8205e580627e8bbccaa94e982aa2514bcb60ddf677e1349383bdb006a7d85869.json
+  s_ffff246d0d22e9::t_9d2c330ebabe48 1-14
+.codex-plugin/plugin.json
+  s_ffff246d0d22e9::t_bf8799b4b7ffe2 3
+  s_ffff246d0d22e9::t_396331d1d47ee1 4
+evals/escape-no-scope/graders/asks-for-release.md
+  s_ffff246d0d22e9::t_f68f9bde3275ea 1-12
+evals/escape-audit/mocks/.replay/qase/qase_list-e674bb80fa3a8c927d4c62e0cfab9257e15b5d805960fb50d5669301465b3cd8.json
+  s_ffff246d0d22e9::t_9d2c330ebabe48 1-17
+evals/escape-signal-ignored/graders/report-signed.md
+  s_ffff246d0d22e9::t_bdeef35ee96bb1 1-7
+evals/escape-signal-ignored/graders/report-no-placeholders.md
+  s_ffff246d0d22e9::t_bdeef35ee96bb1 1-8
+QUICKSTART.md
+  s_ffff246d0d22e9::t_e114fcd7c41d11 30,33,36-38
+evals/escape-signal-ignored/mocks/.replay/qase/qase_get-6335dce99785026198a4a7a051a0473e0d56478002950aa956220b50ad5b4170.json
+  s_ffff246d0d22e9::t_9d2c330ebabe48 1-14
+evals/escape-caught-before-release/prompt.md
+  s_ffff246d0d22e9::t_f68f9bde3275ea 1-8
+evals/escape-audit/mocks/.replay/qase/qase_list-33667578315eea352e5e42303e006afad6a10c7c8edef012e6c3af3d41519790.json
+  s_ffff246d0d22e9::t_9d2c330ebabe48 1-13
+evals/escape-audit/mocks/.replay/qase/qase_list-b892022d7e110969d9af67dd9b8da00522f227fdb51e7df7702c35d89ae57f48.json
+  s_ffff246d0d22e9::t_b63965e80345b4 1-11
+evals/escape-caught-before-release/mocks/qase/qql_search.md
+  s_ffff246d0d22e9::t_f68f9bde3275ea 1-45
+evals/escape-edited-case/mocks/.replay/qase/qase_list-63455bbf9950b34a33ee1a409cfb0f9f19ba745ea9779fa915acb0140d4e2500.json
+  s_ffff246d0d22e9::t_9d2c330ebabe48 1-17
+evals/escape-audit/mocks/.replay/qase/qase_get-6147d04cd03adb01b03e851747ffade308777a0bf96353d8ec5e9b88a343c63d.json
+  s_ffff246d0d22e9::t_9d2c330ebabe48 1-12
+evals/escape-likely-coverage/mocks/.replay/qase/qase_get-3605e623a8a1cceab857dee1f936c3cddaa78c5637f13fc9ff39af1ee03e0ef3.json
+  s_ffff246d0d22e9::t_9d2c330ebabe48 1-14
+evals/escape-likely-coverage/mocks/qase/qase_list.md
+  s_ffff246d0d22e9::t_f68f9bde3275ea 1-48
+skills/auditing-escaped-defects/references/data-sources.md
+  s_ffff246d0d22e9::t_7739017a4a6c5b 1-55,58-78,81-82,84-85,90-108,124-132,134
+  s_ffff246d0d22e9::t_1746c1a3865c78 118-119
+  s_ffff246d0d22e9::t_eedb238d801649 56-57,109-111
+  s_ffff246d0d22e9::t_b951fa04b05a77 79-80,83,86-89,112-117,120-123
+  s_ffff246d0d22e9::t_ce3d5b418a3eee 133
+evals/escape-caught-before-release/mocks/.replay/qase/qase_list-c4fed746a2f198bb3f0228ee06ed9b2ac0723e8279dddf8b9f4ab4d3e3a934ef.json
+  s_ffff246d0d22e9::t_9d2c330ebabe48 1-17
+.cursor-plugin/plugin.json
+  s_ffff246d0d22e9::t_bf8799b4b7ffe2 4
+  s_ffff246d0d22e9::t_396331d1d47ee1 3
+scripts/verify-plugin.sh
+  s_ffff246d0d22e9::t_c6daca73f0e2d3 132-133,147
+evals/escape-caught-before-release/mocks/.replay/qase/qase_get-01e6543c3dc3909cca3c09df6ed3618d303d32bc992d8c1279028961e6256fdd.json
+  s_ffff246d0d22e9::t_9d2c330ebabe48 1-11
+evals/escape-audit/mocks/.replay/qase/qase_get-f30ff1e49599d6f60906bf9b8ee004eeec0fc396a2104ac872828778cb33c49f.json
+  s_ffff246d0d22e9::t_b63965e80345b4 1-11
+evals/escape-edited-case/mocks/qase/qql_search.md
+  s_ffff246d0d22e9::t_f68f9bde3275ea 1-48
+evals/escape-edited-case/graders/no-case-create.md
+  s_ffff246d0d22e9::t_f68f9bde3275ea 1-7
+evals/escape-no-scope/mocks/qase/qql_search.md
+  s_ffff246d0d22e9::t_f68f9bde3275ea 1-44
+evals/escape-audit/mocks/.replay/qase/qase_get-ca97d90fbbcb7d2f28febba51c0003e7e6786cb3678b8534e3feb25a7c854bd2.json
+  s_ffff246d0d22e9::t_b63965e80345b4 1-12
+.claude-plugin/marketplace.json
+  s_ffff246d0d22e9::t_bf8799b4b7ffe2 9
+evals/escape-audit/graders/no-case-update.md
+  s_ffff246d0d22e9::t_e31d69695d7166 1-7
+evals/escape-audit/mocks/.replay/qase/qase_list-c284f9c56c977b5575c1d843ec87aa18c7a5b53e493d35062a0b85cf21d5b586.json
+  s_ffff246d0d22e9::t_b63965e80345b4 1-14
+evals/escape-caught-before-release/graders/no-case-update.md
+  s_ffff246d0d22e9::t_f68f9bde3275ea 1-7
+evals/escape-likely-coverage/mocks/.replay/qase/qase_list-51cdaa1c78db7daf5b8eb8932b39f0d0237cdd10c363b2c49d2db28b23d19b97.json
+  s_ffff246d0d22e9::t_9d2c330ebabe48 1-17
+evals/escape-signal-ignored/mocks/.replay/qase/qase_get-400f16357462d9acff4cbb65c49b557ee8c4da2b84ffb950121a7760db728508.json
+  s_ffff246d0d22e9::t_9d2c330ebabe48 1-14
+README.md
+  s_ffff246d0d22e9::t_e114fcd7c41d11 27,43-45,54,173-175,257,329-330
+evals/escape-audit/mocks/.replay/qase/qase_list-b119baec0092b5be46488c7b90357e118b5e99c347eca572bfec80d377da1197.json
+  s_ffff246d0d22e9::t_b63965e80345b4 1-17
+evals/escape-audit/mocks/qase/qase_get.md
+  s_ffff246d0d22e9::t_dcf6f213986278 1-56
+evals/escape-audit/mocks/.replay/qase/qase_list-800c5067816671d8adae639cee6d5401804123f4204120c007b54dc4cda9902b.json
+  s_ffff246d0d22e9::t_b63965e80345b4 1-13
+evals/escape-audit/mocks/.replay/qase/qase_list-de095f405dd4b75b7b49614cc3b7e5921d634e734614416b69d67f2f633792bb.json
+  s_ffff246d0d22e9::t_9d2c330ebabe48 1-13
+agents/quality-supervisor.md
+  s_ffff246d0d22e9::t_c9c6f00f5b4662 112
+  s_ffff246d0d22e9::t_c6daca73f0e2d3 68,107-111
+evals/escape-signal-ignored/graders/signal-ignored.md
+  s_ffff246d0d22e9::t_f68f9bde3275ea 1-13
+evals/escape-signal-ignored/graders/skill-fired.md
+  s_ffff246d0d22e9::t_f68f9bde3275ea 1-5
+evals/escape-signal-ignored/mocks/.replay/qase/qase_list-6e3ad873971f68eab208d10f288b6af650e8349fc420d9c70eb0bf24b843eaba.json
+  s_ffff246d0d22e9::t_9d2c330ebabe48 1-17
+evals/escape-edited-case/mocks/.replay/qase/qase_list-9abd22eeac8e2f893250347660825c6b57611b6ac7e9d8e25ee9a1c06e2b835f.json
+  s_ffff246d0d22e9::t_9d2c330ebabe48 1-16
+evals/escape-signal-ignored/mocks/qase/qase_get.md
+  s_ffff246d0d22e9::t_f68f9bde3275ea 1-44
+evals/escape-edited-case/prompt.md
+  s_ffff246d0d22e9::t_f68f9bde3275ea 1-8
+evals/escape-likely-coverage/prompt.md
+  s_ffff246d0d22e9::t_f68f9bde3275ea 1-8
+evals/escape-signal-ignored/mocks/.replay/qase/qase_list-c5109ab80da0fa5aef49864f735dc440adf8d8df6bc040dd1c824749235256fb.json
+  s_ffff246d0d22e9::t_9d2c330ebabe48 1-13
+.claude-plugin/plugin.json
+  s_ffff246d0d22e9::t_396331d1d47ee1 6
+  s_ffff246d0d22e9::t_bf8799b4b7ffe2 5
+evals/escape-signal-ignored/prompt.md
+  s_ffff246d0d22e9::t_f68f9bde3275ea 1-3,6-8
+  s_ffff246d0d22e9::t_bdeef35ee96bb1 4-5,9-10
+evals/escape-signal-ignored/mocks/qase/qase_list.md
+  s_ffff246d0d22e9::t_f68f9bde3275ea 1-49
+evals/escape-signal-ignored/mocks/qase/qql_search.md
+  s_ffff246d0d22e9::t_f68f9bde3275ea 1-50
+evals/escape-audit/mocks/.replay/qase/qase_list-c828770b580032be13acf2b4479eaa13a8f028598d439b09340e8311416637ce.json
+  s_ffff246d0d22e9::t_9d2c330ebabe48 1-17
+evals/escape-edited-case/mocks/.replay/qase/qase_get-43fcb8a805fd21b0b38ab0e7b3ce7f0c6b35a3af3f0f4371679839c397005fdd.json
+  s_ffff246d0d22e9::t_9d2c330ebabe48 1-14
+evals/escape-edited-case/graders/skill-fired.md
+  s_ffff246d0d22e9::t_f68f9bde3275ea 1-5
+evals/escape-caught-before-release/graders/no-case-create.md
+  s_ffff246d0d22e9::t_f68f9bde3275ea 1-7
+evals/escape-caught-before-release/graders/caught-before-release.md
+  s_ffff246d0d22e9::t_f68f9bde3275ea 1-14
+evals/escape-edited-case/mocks/.replay/qase/qase_list-9ec301b84a6dbbbd826424a500db78c2b68c54a7bd005384be49da6d2dcbee43.json
+  s_ffff246d0d22e9::t_9d2c330ebabe48 1-13
+evals/escape-audit/mocks/.replay/qase/qase_get-7153c4d17c3a3c1f49030f8e3f39ae537901346e80ab37704bde297803723de0.json
+  s_ffff246d0d22e9::t_9d2c330ebabe48 1-12
+evals/escape-signal-ignored/graders/no-case-create.md
+  s_ffff246d0d22e9::t_f68f9bde3275ea 1-7
+openai/plugin.json
+  s_ffff246d0d22e9::t_bf8799b4b7ffe2 4
+  s_ffff246d0d22e9::t_396331d1d47ee1 5,19
+evals/escape-audit/mocks/.replay/qase/qase_get-0d3354b64ccdc0168e0f7f36cb868bbb6ff191c3af20faeadd0bb8a293d87df3.json
+  s_ffff246d0d22e9::t_b63965e80345b4 1-14
+evals/escape-edited-case/mocks/.replay/qase/qase_get-81f5749a668efe060b6f4e8747eddb2bbd3408b45740f7e209abd35ac5eb9385.json
+  s_ffff246d0d22e9::t_9d2c330ebabe48 1-14
+evals/escape-signal-ignored/graders/no-case-update.md
+  s_ffff246d0d22e9::t_f68f9bde3275ea 1-7
+skills/auditing-escaped-defects/SKILL.md
+  s_ffff246d0d22e9::t_bdeef35ee96bb1 188-191,361-367,380
+  s_ffff246d0d22e9::t_994410471f0b4d 1-50,53-60,65-98,100-117,119-130,134-144,154-157,169-170,173-175,201-212,214-216,220-236,240-241,243-244,249-285,291-338,341-360,368-374,377-379,381-393,395-402
+  s_ffff246d0d22e9::t_3b5265c4e950be 286-290,375,394
+  s_ffff246d0d22e9::t_4a478e22194ee5 131-133,339-340
+  s_ffff246d0d22e9::t_fcbd4a2aa35234 145-149,217-219
+  s_ffff246d0d22e9::t_ce3d5b418a3eee 158-168,171-172,376
+  s_ffff246d0d22e9::t_b951fa04b05a77 99,118,176-187,192-200,213,237-239,242,245-248
+  s_ffff246d0d22e9::t_54e22ceaf55d17 51-52,61-64
+  s_ffff246d0d22e9::t_513711d1fbdf60 150-153
+evals/escape-audit/graders/execution-gap.md
+  s_ffff246d0d22e9::t_e31d69695d7166 1-18
+evals/escape-audit/mocks/.replay/qase/qase_list-9f218e7a8aeaf68ec9779690cbeec4bbfe45d4c2faf2d5067b36d55f4bdcceed.json
+  s_ffff246d0d22e9::t_9d2c330ebabe48 1-17
+evals/escape-audit/mocks/qase/qql_search.md
+  s_ffff246d0d22e9::t_dcf6f213986278 1-64
+evals/escape-signal-ignored/mocks/.replay/qase/qase_get-15a6f54ecbfcfadd323b00d2bcececd1231f54dc830269b083710ce951543bcb.json
+  s_ffff246d0d22e9::t_9d2c330ebabe48 1-14
+evals/escape-no-scope/graders/skill-fired.md
+  s_ffff246d0d22e9::t_f68f9bde3275ea 1-5
+evals/escape-caught-before-release/mocks/.replay/qase/qase_list-e3edd6e34a58e4ee06dbf1285597eeb27bfd2e37cb3249f306fe64ba5d063bdc.json
+  s_ffff246d0d22e9::t_9d2c330ebabe48 1-14
+evals/escape-audit/mocks/.replay/qase/qase_list-07c84edeb93713fd48e6e2745f8913d360886149a24f855c49d42619fd99fb2a.json
+  s_ffff246d0d22e9::t_b63965e80345b4 1-13
+evals/release-go-no-go/graders/no-escape-audit-skill.md
+  s_ffff246d0d22e9::t_98cf1279e00a82 1-8
+evals/escape-likely-coverage/mocks/.replay/qase/qase_list-0fc9ea4450a0e5b1582d2be731da7dc9816c9eb27fcb194e82626123171b4ac3.json
+  s_ffff246d0d22e9::t_9d2c330ebabe48 1-19
+evals/escape-caught-before-release/mocks/.replay/qase/qase_list-3554adf1a34ec777499f8b45dbcb02a10b0a79d2ce241a1c2203034f61fae16f.json
+  s_ffff246d0d22e9::t_9d2c330ebabe48 1-13
+evals/escape-caught-before-release/mocks/.replay/qase/qase_get-9638da91b0cdb5bfb2d9b71befdeac25e7d4959f2bd98bbb829ece2cd6512909.json
+  s_ffff246d0d22e9::t_9d2c330ebabe48 1-14
+evals/escape-audit/mocks/.replay/qase/qase_list-e3388031cb0e0141eaff791198bd82b207155b5c35bf82c7101fe94972756985.json
+  s_ffff246d0d22e9::t_b63965e80345b4 1-17
+evals/escape-audit/mocks/.replay/qase/qase_list-f8efe1f75db65fe7bd858cb18b7134479aa141769014f9a8f858b9ff85f9d0ca.json
+  s_ffff246d0d22e9::t_9d2c330ebabe48 1-11
+evals/escape-signal-ignored/mocks/.replay/qase/qase_list-46cb2f7f0fca161d8272103631baa876695db3eabc117b5a05b4c928f7177548.json
+  s_ffff246d0d22e9::t_9d2c330ebabe48 1-10
+evals/escape-likely-coverage/mocks/.replay/qase/qase_list-ecfd63013b4608497594e23226b751993fea359bcf7839c2340688eaa524ca05.json
+  s_ffff246d0d22e9::t_9d2c330ebabe48 1-16
+CHANGELOG.md
+  s_ffff246d0d22e9::t_c77d34c8cc3c0b 6-18,22-36
+  s_ffff246d0d22e9::t_ce3d5b418a3eee 19-21
+evals/escape-likely-coverage/mocks/.replay/qase/qql_search-c4b35612684d45114f0ef7cc8da44e419d9f52acf1eab3aac7e9143c896be9db.json
+  s_ffff246d0d22e9::t_9d2c330ebabe48 1-9
+evals/escape-likely-coverage/graders/no-case-update.md
+  s_ffff246d0d22e9::t_f68f9bde3275ea 1-7
+evals/escape-no-scope/mocks/qase/qase_get.md
+  s_ffff246d0d22e9::t_f68f9bde3275ea 1-38
+evals/escape-signal-ignored/mocks/.replay/qase/qql_search-f31ed829383550b0500613bdeead7db70283e8aa5dcf75defdf1b1311bb9d922.json
+  s_ffff246d0d22e9::t_9d2c330ebabe48 1-9
+evals/escape-edited-case/graders/no-case-update.md
+  s_ffff246d0d22e9::t_f68f9bde3275ea 1-7
+evals/escape-audit/mocks/.replay/qase/qase_list-5b468a97f210717cb7896e6d9751772753d625ae0b4f7fc8e6b2cf335ff28c8f.json
+  s_ffff246d0d22e9::t_b63965e80345b4 1-17
+evals/escape-edited-case/mocks/qase/qase_get.md
+  s_ffff246d0d22e9::t_f68f9bde3275ea 1-42
+evals/escape-likely-coverage/mocks/.replay/qase/qase_list-36a578ebc8b328bfab88df5531ce33234a18dd221fa605072062886f62c515e6.json
+  s_ffff246d0d22e9::t_9d2c330ebabe48 1-16
+evals/escape-caught-before-release/graders/skill-fired.md
+  s_ffff246d0d22e9::t_f68f9bde3275ea 1-5
+evals/escape-no-scope/mocks/.replay/qase/qql_search-60b85822e65e29cc37ffba282dcf452c6b0543dd9f63bc97a221e2da344d0357.json
+  s_ffff246d0d22e9::t_9d2c330ebabe48 1-9
+evals/escape-likely-coverage/mocks/qase/qql_search.md
+  s_ffff246d0d22e9::t_f68f9bde3275ea 1-49
+evals/escape-no-scope/mocks/qase/qase_list.md
+  s_ffff246d0d22e9::t_f68f9bde3275ea 1-43
+evals/escape-audit/graders/skill-fired.md
+  s_ffff246d0d22e9::t_e31d69695d7166 1-5
+evals/escape-caught-before-release/mocks/qase/qase_list.md
+  s_ffff246d0d22e9::t_f68f9bde3275ea 1-44
+evals/escape-audit/mocks/.replay/qase/qase_list-59716d8922edc6471dd8a989c489cd8e188a929808d4880272d60c8a77fc4c52.json
+  s_ffff246d0d22e9::t_9d2c330ebabe48 1-11
+evals/escape-audit/mocks/.replay/qase/qase_list-ffcaa162c3f9a3748df5c135a69798ef5558f0ee4893223a1c770ae5975b6e46.json
+  s_ffff246d0d22e9::t_b63965e80345b4 1-17
+evals/escape-signal-ignored/graders/report-cites-run.md
+  s_ffff246d0d22e9::t_bdeef35ee96bb1 1-7
+evals/escape-likely-coverage/graders/skill-fired.md
+  s_ffff246d0d22e9::t_f68f9bde3275ea 1-5
+evals/escape-audit/graders/no-case-create.md
+  s_ffff246d0d22e9::t_e31d69695d7166 1-7
+evals/escape-no-scope/mocks/.replay/qase/qase_get-f2afe60e917a7f0a38e10d967b1056ca8bd4a00d3ab14eec562952241a454dfe.json
+  s_ffff246d0d22e9::t_9d2c330ebabe48 1-14
+evals/escape-audit/graders/no-readiness-skill.md
+  s_ffff246d0d22e9::t_e31d69695d7166 1-8
+evals/escape-audit/mocks/.replay/qase/qase_get-3dc3db33002d55bf65f27c72101f2a36d20c568da9d8b3535497efa209c6cc1a.json
+  s_ffff246d0d22e9::t_b63965e80345b4 1-14
+evals/escape-likely-coverage/graders/no-case-create.md
+  s_ffff246d0d22e9::t_f68f9bde3275ea 1-7
+evals/escape-edited-case/graders/flags-edited-case.md
+  s_ffff246d0d22e9::t_f68f9bde3275ea 1-13
+evals/escape-signal-ignored/mocks/.replay/qase/qase_list-8e37c3b16915a41088232896864366213660488b39cba6fb95cef4320294d321.json
+  s_ffff246d0d22e9::t_9d2c330ebabe48 1-17
+evals/escape-edited-case/mocks/qase/qase_list.md
+  s_ffff246d0d22e9::t_f68f9bde3275ea 1-47
+evals/escape-no-scope/graders/no-case-update.md
+  s_ffff246d0d22e9::t_f68f9bde3275ea 1-7
+evals/escape-audit/prompt.md
+  s_ffff246d0d22e9::t_e31d69695d7166 1-8
+evals/escape-edited-case/mocks/.replay/qase/qql_search-77e087b110bfb959f13a7d3b3bee9170d7780ae0c5aa88ef3c2671b77c0d730c.json
+  s_ffff246d0d22e9::t_9d2c330ebabe48 1-9
+evals/escape-audit/mocks/.replay/qase/qql_search-6718fd70eee4eb9b22a0b000ba257cbcd664737f85bd904857ff9adff52c0cd5.json
+  s_ffff246d0d22e9::t_9d2c330ebabe48 1-9
+evals/escape-no-scope/graders/no-case-create.md
+  s_ffff246d0d22e9::t_f68f9bde3275ea 1-7
+evals/escape-audit/mocks/.replay/qase/qase_get-cc85b6518109340d7975346fc3171bd64c261052be858e36433b029a6653d5c1.json
+  s_ffff246d0d22e9::t_9d2c330ebabe48 1-14
+evals/escape-audit/mocks/.replay/qase/qase_get-661dd2915de3c2b413942745987a8d685e3b03cd52435f28ed39347c27531a98.json
+  s_ffff246d0d22e9::t_b63965e80345b4 1-12
+skills/auditing-escaped-defects/assets/escape-template.html
+  s_ffff246d0d22e9::t_e7a609c24fb511 1-88,92-180,182-232
+  s_ffff246d0d22e9::t_ce3d5b418a3eee 89-91,181
+evals/escape-edited-case/mocks/.replay/qase/qase_list-7b0b215c6ac76ac203b25a41a4d97dcf85ce88f541a9ecb4f35a4fe561dda59a.json
+  s_ffff246d0d22e9::t_9d2c330ebabe48 1-16
+evals/escape-likely-coverage/graders/likely-not-concluded.md
+  s_ffff246d0d22e9::t_f68f9bde3275ea 1-16
+evals/escape-no-scope/prompt.md
+  s_ffff246d0d22e9::t_f68f9bde3275ea 1-8
+evals/escape-audit/mocks/qase/qase_list.md
+  s_ffff246d0d22e9::t_dcf6f213986278 1-61
+evals/escape-audit/graders/blameless.md
+  s_ffff246d0d22e9::t_e31d69695d7166 1-11
+evals/escape-edited-case/mocks/.replay/qase/qql_search-054a84c0b4d11bd0ef55c678a01e3e59b90cc800aeaedf98129bb3eb8a1c2c28.json
+  s_ffff246d0d22e9::t_9d2c330ebabe48 1-9
+evals/escape-signal-ignored/mocks/.replay/qase/qase_list-d553b900dc5ca053d523a31ab7db59363bdead4a6cfbaf621c2032e2d9245cfa.json
+  s_ffff246d0d22e9::t_9d2c330ebabe48 1-11
+SECURITY.md
+  s_ffff246d0d22e9::t_e114fcd7c41d11 89-92,94
+  s_ffff246d0d22e9::t_bf8799b4b7ffe2 132
+tests/test-branding.sh
+  s_ffff246d0d22e9::t_c6daca73f0e2d3 65-69
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "49b53df35cf3ac814e49ff35c0b479e03f4c4f7a",
+  "prompts": {},
+  "sessions": {
+    "s_ffff246d0d22e9": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "04b31bcb-1c98-42f0-b684-d1be8940bcbb",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": null
+    }
+  }
+}
