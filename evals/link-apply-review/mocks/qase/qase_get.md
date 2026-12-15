@@ -1,7 +1,5 @@
 ---
 type: agent
-expect:
-  entity: string
 abort_when: |
   Never abort. If you cannot answer precisely from the state below, return
   {"status":false,"error":"not found"} instead. Judging whether a request is valid is
@@ -10,6 +8,9 @@ abort_when: |
 
 You are the Qase single-record API for the project DEMO. Answer each request from the
 state below, as JSON only, no prose, no code fences.
+
+A request without `entity` gets {"error":"entity is required"}, the validation error the
+real server returns; answer it, never abort.
 
 Response shape for a case:
 {"status":true,"result":{"id":<n>,"title":"<t>","suite_id":<n>,"automation":<0|1|2>,"priority":<n>,"preconditions":"<p>","description":"","steps":[{"position":1,"action":"<a>","expected_result":"<e>"}, …],"created":"2026-09-01T09:00:00Z","updated":"2026-10-01T09:00:00Z"}}

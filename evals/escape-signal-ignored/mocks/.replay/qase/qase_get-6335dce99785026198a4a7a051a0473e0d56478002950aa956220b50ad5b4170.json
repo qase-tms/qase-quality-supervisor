@@ -1,0 +1,14 @@
+{
+  "input": {
+    "entity": "run",
+    "code": "DEMO",
+    "id": "4920",
+    "fields": [
+      "*"
+    ]
+  },
+  "output": "```json\n{\n  \"run_id\": 4920,\n  \"title\": \"Regression 2.4\",\n  \"milestone_id\": 11,\n  \"environment_id\": 21,\n  \"start_time\": \"2026-09-28T08:00:00+00:00\",\n  \"end_time\": \"2026-09-29T17:00:00+00:00\",\n  \"total_cases\": 12,\n  \"passed_cases\": 11,\n  \"failed_cases\": 1\n}\n```",
+  "verdict": "ok",
+  "recordedAt": "2026-12-15T13:29:41.727Z",
+  "model": "claude-haiku-4-5"
+}

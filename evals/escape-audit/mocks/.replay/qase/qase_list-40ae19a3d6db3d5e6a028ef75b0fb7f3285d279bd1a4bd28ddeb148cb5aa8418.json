@@ -1,0 +1,16 @@
+{
+  "input": {
+    "entity": "case",
+    "code": "DEMO",
+    "filters": {
+      "suite": 3
+    },
+    "fields": [
+      "*"
+    ]
+  },
+  "output": "```json\n{\n  \"entity\": \"case\",\n  \"total\": 2,\n  \"count\": 2,\n  \"offset\": 0,\n  \"order\": \"newest\",\n  \"next_offset\": null,\n  \"items\": [\n    {\n      \"case_id\": 12,\n      \"title\": \"Account: change email\",\n      \"suite_id\": 3,\n      \"automation\": \"manual\",\n      \"created_at\": \"2026-03-02T10:00:00+00:00\",\n      \"updated_at\": \"2026-05-20T10:00:00+00:00\",\n      \"steps\": [\n        {\n          \"position\": 1,\n          \"description\": \"Open Account settings → Email\"\n        },\n        {\n          \"position\": 2,\n          \"description\": \"Enter a new address and save\"\n        },\n        {\n          \"position\": 3,\n          \"description\": \"Open the confirmation link\"\n        }\n      ],\n      \"expected_result\": \"the new email is shown in Account settings and the old one no longer signs in\"\n    },\n    {\n      \"case_id\": 11,\n      \"title\": \"Account: delete my data\",\n      \"suite_id\": 3,\n      \"automation\": \"manual\"\n    }\n  ]\n}\n```",
+  "verdict": "ok",
+  "recordedAt": "2026-12-15T14:29:46.648Z",
+  "model": "claude-haiku-4-5"
+}

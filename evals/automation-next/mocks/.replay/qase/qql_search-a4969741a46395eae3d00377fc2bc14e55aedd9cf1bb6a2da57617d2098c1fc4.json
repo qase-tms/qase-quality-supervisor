@@ -1,0 +1,9 @@
+{
+  "input": {
+    "query": "entity = \"run\" and project = \"DEMO\" and isAutotest = false and plan is null and milestone is null and started >= now(\"-365d\")"
+  },
+  "output": "```json\n{\n  \"total\": 4,\n  \"entities\": [\n    {\n      \"id\": 809,\n      \"title\": \"Feature check: saved filters\",\n      \"plan\": null,\n      \"milestone\": null,\n      \"start_time\": \"2026-09-02T14:00:00+00:00\",\n      \"end_time\": \"2026-09-02T14:30:00+00:00\"\n    },\n    {\n      \"id\": 810,\n      \"title\": \"Feature check: export\",\n      \"plan\": null,\n      \"milestone\": null,\n      \"start_time\": \"2026-09-16T14:00:00+00:00\",\n      \"end_time\": \"2026-09-16T14:25:00+00:00\"\n    },\n    {\n      \"id\": 811,\n      \"title\": \"Feature check: SSO\",\n      \"plan\": null,\n      \"milestone\": null,\n      \"start_time\": \"2026-10-07T14:00:00+00:00\",\n      \"end_time\": \"2026-10-07T14:35:00+00:00\"\n    },\n    {\n      \"id\": 812,\n      \"title\": \"Feature check: dark mode\",\n      \"plan\": null,\n      \"milestone\": null,\n      \"start_time\": \"2026-11-14T10:05:00+00:00\",\n      \"end_time\": \"2026-11-14T10:30:00+00:00\"\n    }\n  ]\n}\n```",
+  "verdict": "ok",
+  "recordedAt": "2026-12-15T15:58:57.640Z",
+  "model": "claude-haiku-4-5"
+}

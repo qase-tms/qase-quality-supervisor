@@ -63,7 +63,10 @@ perfectly and you would not know. Keep `expect:` as loose as the fixture allows
 answer `{"total":0,"entities":[]}` for anything it cannot answer. We lost two cases to
 an `expect:` regex on the project name, which fired on the legitimate query
 `entity = "result" and run_id = 1`, and to an `abort_when:` that let the mock judge
-QQL validity — it rejected the aggregate syntax Qase actually supports.
+QQL validity — it rejected the aggregate syntax Qase actually supports. The `qase_get`
+and `qase_list` mocks carry no `expect:` at all: `entity: string` aborted a run when the
+model sent a call without it. They answer such a call with the validation error the
+real server returns instead.
 
 **`mock_calls` reaches a grader as JSON, with the quotes escaped.** A pattern for
 `project = "DEMO"` finds nothing; the text contains `project = \"DEMO\"`. Write

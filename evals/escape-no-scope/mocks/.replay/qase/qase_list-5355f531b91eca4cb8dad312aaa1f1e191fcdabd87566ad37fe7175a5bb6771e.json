@@ -1,0 +1,11 @@
+{
+  "input": {
+    "entity": "run",
+    "code": "DEMO",
+    "limit": 25
+  },
+  "output": "```json\n{\n  \"entity\": \"run\",\n  \"total\": 2,\n  \"count\": 2,\n  \"offset\": 0,\n  \"order\": \"newest\",\n  \"next_offset\": null,\n  \"items\": [\n    {\n      \"id\": 4920,\n      \"title\": \"Regression 2.4\",\n      \"milestone_id\": 11,\n      \"environment_id\": 22,\n      \"ended_at\": \"2026-09-29T17:00:00+00:00\"\n    },\n    {\n      \"id\": 4880,\n      \"title\": \"Regression 2.3\",\n      \"milestone_id\": null,\n      \"environment_id\": 21,\n      \"ended_at\": \"2026-08-29T17:00:00+00:00\"\n    }\n  ]\n}\n```",
+  "verdict": "ok",
+  "recordedAt": "2026-12-15T13:28:45.224Z",
+  "model": "claude-haiku-4-5"
+}

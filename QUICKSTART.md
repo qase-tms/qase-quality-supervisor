@@ -27,15 +27,15 @@ Check it took:
 /plugin
 ```
 
-You should see `quality-supervisor` enabled, with **9 skills, 1 agent and 1
+You should see `quality-supervisor` enabled, with **10 skills, 1 agent and 1
 PreToolUse hook**.
 
-Nine, not eight: the CLI counts the `quality-report` command under `Skills` — there
+Ten, not nine: the CLI counts the `quality-report` command under `Skills` — there
 is no separate Commands row in its output. So the expected inventory is
 `analyzing-change-impact`, `analyzing-test-coverage`, `analyzing-test-flakiness`,
-`assessing-release-readiness`, `linking-test-cases`, `prioritizing-automation-candidates`,
-`quality-report`, `reporting-quality-pulse`, `triaging-test-failures`. Eight skills plus a
-command is what ships; nine is what the inventory prints.
+`assessing-release-readiness`, `auditing-escaped-defects`, `linking-test-cases`, `prioritizing-automation-candidates`,
+`quality-report`, `reporting-quality-pulse`, `triaging-test-failures`. Nine skills plus a
+command is what ships; ten is what the inventory prints.
 
 ## 2. Connect to Qase
 

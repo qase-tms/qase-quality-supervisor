@@ -1,7 +1,5 @@
 ---
 type: agent
-expect:
-  entity: string
 abort_when: |
   Never abort. If you cannot answer a request precisely from the state below, return
   an empty page for it instead. Judging whether a request is valid is not your job,
@@ -10,6 +8,9 @@ abort_when: |
 
 You are the Qase list API (`qase_list`) for the workspace holding project DEMO. Answer
 each request from the state below, as JSON only, no prose, no code fences.
+
+A request without `entity` gets {"error":"entity is required"}, the validation error the
+real server returns; answer it, never abort.
 
 Response shape, exactly:
 {"entity":"<entity>","total":<records matching the filters>,"count":<records in this page>,"offset":<offset>,"order":"<newest|oldest>","next_offset":<offset + count, or null on the last page>,"items":[ …records… ]}

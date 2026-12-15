@@ -1,0 +1,18 @@
+{
+  "input": {
+    "entity": "case",
+    "code": "DEMO",
+    "id": "12",
+    "fields": [
+      "steps",
+      "description",
+      "preconditions",
+      "postconditions",
+      "expected_result"
+    ]
+  },
+  "output": "```json\n{\n  \"case_id\": 12,\n  \"title\": \"Account: change email\",\n  \"suite_id\": 3,\n  \"automation\": \"manual\",\n  \"created_at\": \"2026-03-02T10:00:00+00:00\",\n  \"updated_at\": \"2026-05-20T10:00:00+00:00\",\n  \"steps\": [\n    {\n      \"action\": \"Open Account settings → Email\"\n    },\n    {\n      \"action\": \"Enter a new address and save\"\n    },\n    {\n      \"action\": \"Open the confirmation link\"\n    }\n  ],\n  \"expected_result\": \"the new email is shown in Account settings and the old one no longer signs in\"\n}\n```",
+  "verdict": "ok",
+  "recordedAt": "2026-12-15T14:23:52.222Z",
+  "model": "claude-haiku-4-5"
+}

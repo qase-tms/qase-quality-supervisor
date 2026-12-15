@@ -1,0 +1,14 @@
+{
+  "input": {
+    "entity": "case",
+    "code": "DEMO",
+    "id": "12",
+    "fields": [
+      "*"
+    ]
+  },
+  "output": "```json\n{\n  \"case_id\": 12,\n  \"title\": \"Account: change email\",\n  \"suite_id\": 3,\n  \"automation\": \"manual\",\n  \"created_at\": \"2026-03-02T10:00:00+00:00\",\n  \"updated_at\": \"2026-05-20T10:00:00+00:00\"\n}\n```",
+  "verdict": "ok",
+  "recordedAt": "2026-12-15T14:23:46.695Z",
+  "model": "claude-haiku-4-5"
+}

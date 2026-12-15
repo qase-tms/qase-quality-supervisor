@@ -1,0 +1,13 @@
+{
+  "input": {
+    "entity": "suite",
+    "code": "DEMO",
+    "filters": {
+      "search": "Checkout"
+    }
+  },
+  "output": "```json\n{\n  \"entity\": \"suite\",\n  \"total\": 1,\n  \"count\": 1,\n  \"offset\": 0,\n  \"order\": \"newest\",\n  \"next_offset\": null,\n  \"items\": [\n    {\n      \"id\": 1,\n      \"title\": \"Checkout\"\n    }\n  ]\n}\n```",
+  "verdict": "ok",
+  "recordedAt": "2026-12-15T13:24:38.430Z",
+  "model": "claude-haiku-4-5"
+}

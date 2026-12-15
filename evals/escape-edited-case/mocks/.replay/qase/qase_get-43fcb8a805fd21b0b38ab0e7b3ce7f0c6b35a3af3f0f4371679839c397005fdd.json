@@ -1,0 +1,14 @@
+{
+  "input": {
+    "entity": "defect",
+    "id": "310",
+    "code": "DEMO",
+    "fields": [
+      "*"
+    ]
+  },
+  "output": "```json\n{\n  \"defect_id\": 310,\n  \"title\": \"Guest orders get no confirmation email\",\n  \"severity\": \"major\",\n  \"status\": \"open\",\n  \"created_at\": \"2026-10-10T11:00:00+00:00\",\n  \"updated_at\": \"2026-10-10T11:00:00+00:00\",\n  \"external_data\": \"{\\\"jira-cloud\\\":{\\\"key\\\":\\\"SHOP-97\\\",\\\"id\\\":\\\"20097\\\"}}\"\n}\n```",
+  "verdict": "ok",
+  "recordedAt": "2026-12-15T13:24:24.711Z",
+  "model": "claude-haiku-4-5"
+}

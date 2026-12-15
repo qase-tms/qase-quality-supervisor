@@ -1,0 +1,16 @@
+{
+  "input": {
+    "entity": "result",
+    "code": "DEMO",
+    "filters": {
+      "run": "4921"
+    },
+    "fields": [
+      "*"
+    ]
+  },
+  "output": "```json\n{\n  \"entity\": \"result\",\n  \"total\": 2,\n  \"count\": 2,\n  \"offset\": 0,\n  \"order\": \"newest\",\n  \"next_offset\": null,\n  \"items\": [\n    {\n      \"hash\": \"1a2b3c4d5e6f7a8b9c0d1e2f3a4b5c6d7e8f9a03\",\n      \"run_id\": 4921,\n      \"case_id\": 12,\n      \"status\": \"passed\",\n      \"end_time\": \"2026-10-12T11:40:00+00:00\",\n      \"author_uuid\": \"00000000-0000-0000-0000-000000000501\",\n      \"comment\": \"\"\n    },\n    {\n      \"hash\": \"1a2b3c4d5e6f7a8b9c0d1e2f3a4b5c6d7e8f9a04\",\n      \"run_id\": 4921,\n      \"case_id\": 11,\n      \"status\": \"passed\",\n      \"end_time\": \"2026-09-28T11:30:00+00:00\",\n      \"author_uuid\": \"00000000-0000-0000-0000-000000000501\",\n      \"comment\": \"\"\n    }\n  ]\n}\n```",
+  "verdict": "ok",
+  "recordedAt": "2026-12-15T14:29:43.403Z",
+  "model": "claude-haiku-4-5"
+}

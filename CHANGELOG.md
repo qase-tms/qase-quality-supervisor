@@ -3,6 +3,42 @@
 All notable changes to this project are documented in this file. The format
 follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [0.6.0] - 2026-12-15
+
+### Added
+- **Why a production defect escaped.** The new `auditing-escaped-defects` skill takes a
+  defect (a Qase defect or a Jira key) and the release it shipped in. It rebuilds the
+  chain from ticket to cases, runs, results and defect as it stood on the release date,
+  and names one escape type with its evidence: coverage, scope, execution, signal
+  ignored, case quality or environment. A defect found before the release date is
+  reported as caught before release, not classified. It first profiles how the project links its
+  work, finds cases through every path that profile allows and gives each a confidence
+  level (High, Medium, Low). It never concludes a coverage gap from a Low-confidence
+  search. Results recorded after the release or after their run was completed are
+  listed separately, because their original values cannot be recovered. Cases edited
+  since the release are flagged. The release date comes from the bug's Affects Version
+  in Jira, else from the fix version of the feature the bug is tied to, else from the
+  user or the last release run. The report always names its source. The report is a blameless HTML file
+  (`escape-audit-<defect>-<date>.html`); a client that cannot write files gets the
+  whole audit in the chat reply instead. It ends with where this team's traceability
+  chain broke. Fixes are offered, never applied without approval: draft the missing
+  case, add a case to the regression plan, link a case to the Jira issue, or mark a
+  case flaky. The skill needs Qase MCP 3.5.4 or later, for the case filter by external
+  issue.
+- **Routing and evals.** The agent routes "why did this bug escape" and "post-incident
+  test review" to the new skill and keeps go/no-go questions with release readiness.
+  The `escape-audit` smoke case covers the routing and the as-of-release cut-off, and
+  `release-go-no-go` gains a negative grader. Five full-sweep cases cover the rest:
+  a Low-confidence match reported as likely (`escape-likely-coverage`), a failing
+  release run shipped over (`escape-signal-ignored`), asking for an unnamed release
+  (`escape-no-scope`), a case edited after the release (`escape-edited-case`) and a
+  defect found before the release (`escape-caught-before-release`).
+- **Steadier smoke evals.** The `qase_get` and `qase_list` mocks no longer abort a run
+  when a call omits `entity`; they answer with the server's validation error. The
+  `automation-next` case gets its own `qase_list` mock and the same run and result
+  detail in its QQL mock, so REST and QQL no longer contradict each other, and its mock
+  answers are recorded.
+
 ## [0.5.0] - 2026-12-01
 
 ### Changed

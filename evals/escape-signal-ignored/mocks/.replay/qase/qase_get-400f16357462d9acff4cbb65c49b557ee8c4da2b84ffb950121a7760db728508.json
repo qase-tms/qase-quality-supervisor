@@ -1,0 +1,14 @@
+{
+  "input": {
+    "entity": "case",
+    "code": "DEMO",
+    "id": "3",
+    "fields": [
+      "*"
+    ]
+  },
+  "output": "```json\n{\n  \"case_id\": 3,\n  \"title\": \"Checkout: tax calculation\",\n  \"suite_id\": 1,\n  \"created_at\": \"2026-03-02T00:00:00+00:00\",\n  \"updated_at\": \"2026-05-20T00:00:00+00:00\",\n  \"steps\": [\n    {\n      \"position\": 1,\n      \"action\": \"Add an item and set the shipping country to Germany\",\n      \"expected_result\": \"\"\n    },\n    {\n      \"position\": 2,\n      \"action\": \"Change the country to France\",\n      \"expected_result\": \"tax is recalculated at the French rate\"\n    }\n  ],\n  \"external_issues\": [\n    {\n      \"type\": \"jira-cloud\",\n      \"issues\": [\n        {\n          \"id\": \"SHOP-95\",\n          \"link\": \"https://example.atlassian.net/browse/SHOP-95\"\n        }\n      ]\n    }\n  ]\n}\n```",
+  "verdict": "ok",
+  "recordedAt": "2026-12-15T13:29:38.392Z",
+  "model": "claude-haiku-4-5"
+}

@@ -1,0 +1,19 @@
+{
+  "input": {
+    "entity": "case",
+    "code": "DEMO",
+    "filters": {
+      "external_issues_type": "jira-cloud",
+      "external_issues_ids": [
+        "307"
+      ]
+    },
+    "fields": [
+      "*"
+    ]
+  },
+  "output": "```json\n{\n  \"entity\": \"case\",\n  \"total\": 0,\n  \"count\": 0,\n  \"offset\": 0,\n  \"order\": \"newest\",\n  \"next_offset\": null,\n  \"items\": []\n}\n```",
+  "verdict": "ok",
+  "recordedAt": "2026-12-15T13:26:50.179Z",
+  "model": "claude-haiku-4-5"
+}

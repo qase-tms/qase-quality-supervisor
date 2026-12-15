@@ -65,6 +65,7 @@ Delegate to the matching Quality Supervisor skill and follow its workflow:
 - What to test for a branch / PR, blast radius of a change → **analyzing-change-impact**
 - Link autotests to cases / add Qase IDs to tests / why results land as new cases → **linking-test-cases**
 - Which cases to automate next / automation ROI / where manual QA time goes → **prioritizing-automation-candidates**
+- Why a bug escaped / how it reached production / post-incident test review / release audit for a bug → **auditing-escaped-defects**
 
 Two of these hand off to each other, and getting it wrong inverts the advice:
 
@@ -102,6 +103,12 @@ save, from how often and how long they actually run, and prices them with the te
 own hours per test. "Which cases are still manual" is coverage; "which should we
 automate first", "what's the ROI" or "we have 80 hours, what do we automate" is
 prioritizing.
+
+auditing-escaped-defects and assessing-release-readiness both look at a release, from
+opposite ends. Readiness judges a release **before** it ships; the audit starts from **one
+defect that already reached production** and rebuilds what the testing looked like on the
+release date. "Can we ship 4.3" is readiness; "why did this bug get through in 4.2" is the
+audit. A question about a defect in a failing run, not yet shipped, is triage.
 
 reporting-quality-pulse and assessing-release-readiness sound alike and are not.
 The pulse describes a **window of time** and grades it; readiness judges a **named scope**

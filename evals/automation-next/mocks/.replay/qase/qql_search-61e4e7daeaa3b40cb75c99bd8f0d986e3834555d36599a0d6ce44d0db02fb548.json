@@ -1,0 +1,9 @@
+{
+  "input": {
+    "query": "SELECT (plan, milestone, COUNT(id)) entity = \"run\" and project = \"DEMO\" and isAutotest = false and started >= now(\"-365d\") GROUP BY plan, milestone"
+  },
+  "output": "```json\n{\n  \"total\": 3,\n  \"entities\": [\n    {\n      \"plan\": \"Release regression\",\n      \"milestone\": \"2.3\",\n      \"count_id\": 4\n    },\n    {\n      \"plan\": \"Release regression\",\n      \"milestone\": \"2.4\",\n      \"count_id\": 4\n    },\n    {\n      \"plan\": null,\n      \"milestone\": null,\n      \"count_id\": 4\n    }\n  ]\n}\n```",
+  "verdict": "ok",
+  "recordedAt": "2026-12-15T15:58:35.332Z",
+  "model": "claude-haiku-4-5"
+}

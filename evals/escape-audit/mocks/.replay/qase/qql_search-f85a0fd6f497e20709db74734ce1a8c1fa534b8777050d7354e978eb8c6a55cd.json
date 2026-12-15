@@ -1,0 +1,9 @@
+{
+  "input": {
+    "query": "SELECT (COUNT(*)) entity = \"run\" and project = \"DEMO\" and title ~ \"SHOP-88\""
+  },
+  "output": "```json\n{\n  \"total\": 1,\n  \"entities\": [\n    {\n      \"count_all\": 1\n    }\n  ]\n}\n```",
+  "verdict": "ok",
+  "recordedAt": "2026-12-15T14:22:29.706Z",
+  "model": "claude-haiku-4-5"
+}

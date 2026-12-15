@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Escaped-Defect Audit — CODE-3689</title>
+<style>
+  :root{
+    --bg:#0f1115; --card:#171a21; --card2:#1e222b; --line:#2a2f3a;
+    --txt:#e8ebf0; --mut:#9aa3b2; --acc:#7c5cff; --acc2:#22d3ee;
+    --green:#34d399; --amber:#fbbf24; --red:#f87171; --grey:#6b7280;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    background:radial-gradient(1200px 600px at 20% -10%,#1b2030 0%,var(--bg) 55%);color:var(--txt);
+    line-height:1.5;padding:32px 20px 60px;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:1040px;margin:0 auto}
+  header.top{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:8px}
+  h1{font-size:30px;font-weight:800;letter-spacing:-.02em}
+  .sub{color:var(--mut);font-size:14px;margin-top:6px}
+  .meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+  .meta .tag{display:inline-flex;align-items:baseline;gap:8px;background:var(--card);
+    border:1px solid var(--line);border-left:3px solid var(--acc2);border-radius:10px;padding:8px 14px}
+  .meta .tag.br{border-left-color:var(--acc)}
+  .meta .tag .k{font-size:11px;text-transform:uppercase;letter-spacing:.1em;color:var(--mut);font-weight:700}
+  .meta .tag .v{font-size:15px;font-weight:800;color:var(--txt)}
+  .meta .tag .v small{font-size:12px;font-weight:600;color:var(--mut)}
+  .verdict{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 20px;min-width:240px}
+  .verdict .lbl{font-size:12px;color:var(--mut);text-transform:uppercase;letter-spacing:.08em}
+  .verdict .g{font-size:24px;font-weight:900;line-height:1.2;margin-top:2px}
+  .verdict .c{font-size:13px;color:var(--mut);margin-top:4px}
+  .conf{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.06em;padding:2px 8px;border-radius:5px}
+  .c-high{background:rgba(52,211,153,.16);color:var(--green)}
+  .c-med{background:rgba(251,191,36,.16);color:var(--amber)}
+  .c-low{background:rgba(248,113,113,.16);color:var(--red)}
+
+  .sec{margin-top:34px}
+  .sec h2{font-size:15px;text-transform:uppercase;letter-spacing:.1em;color:var(--mut);margin-bottom:14px;
+    border-bottom:1px solid var(--line);padding-bottom:8px}
+  .panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px}
+  .panel + .panel{margin-top:14px}
+  .summary{font-size:15px;color:var(--txt)}
+
+  ol.chain{list-style:none;display:flex;flex-direction:column;gap:0}
+  ol.chain li{position:relative;padding:12px 16px 12px 46px;background:var(--card2);border:1px solid var(--line);
+    border-radius:12px;font-size:14px;margin-bottom:10px}
+  ol.chain li::before{content:"";position:absolute;left:18px;top:18px;width:12px;height:12px;border-radius:50%;background:var(--green)}
+  ol.chain li.broken{border-color:rgba(248,113,113,.5)}
+  ol.chain li.broken::before{background:var(--red)}
+  ol.chain li.unknown::before{background:var(--grey)}
+  ol.chain li .area{font-weight:700}
+  ol.chain li .what{color:var(--mut);display:block;margin-top:3px}
+
+  table{width:100%;border-collapse:collapse;font-size:13px}
+  th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+  th{color:var(--mut);font-size:11px;text-transform:uppercase;letter-spacing:.08em}
+  td code,li code,footer code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px}
+
+  .items{list-style:none;display:flex;flex-direction:column;gap:12px}
+  .items li{background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:14px 16px;font-size:14px}
+  .items li .area{font-weight:700;color:var(--txt)}
+  .items li .what{color:var(--mut);display:block;margin-top:3px}
+  .none{color:var(--mut);font-style:italic;font-size:14px}
+
+  .flag{display:inline-block;font-size:10px;font-weight:800;letter-spacing:.06em;padding:2px 7px;
+    border-radius:5px;margin-right:8px;vertical-align:1px}
+  .f-late{background:rgba(251,191,36,.16);color:var(--amber)}
+  .f-edited{background:rgba(124,92,255,.18);color:#b8a6ff}
+  .f-limit{background:rgba(107,114,128,.25);color:#cbd5e1}
+  .f-approve{background:rgba(34,211,238,.16);color:var(--acc2)}
+
+  .note{font-size:13px;color:var(--mut);margin-top:14px;padding-top:12px;border-top:1px dashed var(--line)}
+  .note b{color:var(--txt)}
+  footer{margin-top:34px;font-size:12px;color:var(--mut);border-top:1px solid var(--line);padding-top:16px}
+  @media(max-width:760px){header.top{align-items:flex-start}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="top">
+    <div>
+      <h1>Escaped-Defect Audit</h1>
+      <div class="meta">
+        <span class="tag br"><span class="k">Defect</span><span class="v">CODE-3689</span></span>
+        <!-- Ticket: the Jira key the defect links to. Say "epic" or "story" when it is not the bug itself. -->
+        <span class="tag"><span class="k">Ticket</span><span class="v">GTM-166 <small>(epic)</small></span></span>
+        <span class="tag"><span class="k">Release</span><span class="v">4.2</span></span>
+        <!-- Always name the source of the date: Affects Version, feature fix version (name the feature),
+             user, or last release run. -->
+        <span class="tag"><span class="k">Release date</span><span class="v">2026-09-08 <small>Affects Version</small></span></span>
+      </div>
+      <div class="sub">Project CODE · 2026-12-15 (UTC) · Generated by Qase Quality Supervisor · auditing-escaped-defects skill</div>
+    </div>
+    <div class="verdict">
+      <div class="lbl">Escape type</div>
+      <!-- One of: Coverage gap, Scope gap, Execution gap, Signal ignored, Case quality gap,
+           Environment gap. At Low confidence write "Likely …" and ask for confirmation.
+           When nothing could be classified, write "Not classified". -->
+      <div class="g" style="color:var(--red)">Execution gap</div>
+      <div class="c"><span class="conf c-med">MEDIUM</span> ticket key in the release run titles</div>
+    </div>
+  </header>
+
+  <div class="sec">
+    <h2>What happened</h2>
+    <div class="panel">
+      <div class="summary">
+        <!-- 3-5 sentences, blameless: what escaped, where the chain broke, and how sure we are.
+             Name runs, cases and steps; never people. -->
+        An invited user on a full trial workspace lands on the login page instead of the
+        seat-limit screen. A case for this flow exists and was in the release regression
+        run, but it was skipped there and has no result before the release date. The
+        release shipped with that case unexecuted.
+      </div>
+    </div>
+  </div>
+
+  <div class="sec">
+    <h2>Evidence chain — as of the release date</h2>
+    <div class="panel">
+      <!-- One li per link, in order: ticket → cases → release runs → results → defect.
+           Mark the first broken link .broken; a link the data cannot show is .unknown. -->
+      <ol class="chain">
+        <li><span class="area">Ticket → cases</span>
+          <span class="what">Case 412 "Invite: seat limit reached" found through run titles carrying GTM-166 (Medium).</span></li>
+        <li><span class="area">Cases → release scope</span>
+          <span class="what">Case 412 is in run 3311 "Regression 4.2", the release run.</span></li>
+        <li class="broken"><span class="area">Release scope → results</span>
+          <span class="what">Skipped in run 3311 on 2026-09-07; no other result in the release window.</span></li>
+        <li class="unknown"><span class="area">Results → defect</span>
+          <span class="what">The defect was filed by hand, so it carries no result to link back to.</span></li>
+      </ol>
+      <div class="note">
+        <!-- Contributing factors: observations past the first break. Delete if none. -->
+        <b>Contributing:</b> the case's steps stop at sign-up and never open the
+        confirmation link, so a pass would not have caught it either (case quality).
+      </div>
+    </div>
+  </div>
+
+  <div class="sec">
+    <h2>Candidate cases</h2>
+    <div class="panel">
+      <table>
+        <tr><th>Case</th><th>Path</th><th>Confidence</th><th>In release scope</th><th>As-of-release status</th></tr>
+        <tr><td>412 Invite: seat limit reached</td><td>Run title GTM-166</td><td><span class="conf c-med">MEDIUM</span></td><td>Run 3311</td><td>Skipped</td></tr>
+        <tr><td>377 Sign-up: confirm email</td><td>Text match "confirm"</td><td><span class="conf c-low">LOW</span></td><td>Run 3311</td><td>Passed</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <div class="sec">
+    <h2>As-of-release caveats</h2>
+    <div class="panel">
+      <!-- Delete an item that does not apply; keep the .none line when neither does. -->
+      <ul class="items">
+        <li><span class="flag f-late">LATE RESULT</span><span class="area">Case 412 · run 3311</span>
+          <span class="what">Recorded Passed on 2026-09-12, after the run was completed and after the release. Excluded from the view above; its original value cannot be recovered.</span></li>
+        <li><span class="flag f-edited">EDITED</span><span class="area">Case 377</span>
+          <span class="what">Updated on 2026-10-02, after the release. Today's steps may differ from the ones executed.</span></li>
+      </ul>
+      <!-- <div class="none">No result was recorded after the release, and no candidate case was edited since.</div> -->
+    </div>
+  </div>
+
+  <div class="sec">
+    <h2>Linkage profile</h2>
+    <div class="panel">
+      <table>
+        <tr><th>Path</th><th>On this project</th><th>Used</th></tr>
+        <tr><td>Defect → result → case</td><td>Defect filed by hand, no results</td><td>No</td></tr>
+        <tr><td>Case linked to Jira issue</td><td>0 cases linked to GTM-166 or its parent</td><td>Tried, empty</td></tr>
+        <tr><td>Ticket key in run titles</td><td>Yes, 9 runs carry GTM- keys</td><td>Yes</td></tr>
+        <tr><td>Milestones</td><td>Not used since 2023</td><td>No</td></tr>
+        <tr><td>QQL</td><td>Available</td><td>Yes</td></tr>
+        <tr><td>Jira tool</td><td>Connected</td><td>Release date, issue hierarchy</td></tr>
+      </table>
+      <div class="note">
+        <!-- When no Jira tool is connected, say so here and that connecting it would raise confidence. -->
+        Release date from the bug's Affects Version, 4.2 (<code>releaseDate</code>).
+      </div>
+    </div>
+  </div>
+
+  <div class="sec">
+    <h2>Proposed fixes — awaiting approval</h2>
+    <div class="panel">
+      <!-- Only fixes that follow from the findings. Nothing here has been applied. -->
+      <ul class="items">
+        <li><span class="flag f-approve">APPROVE?</span><span class="area">Extend case 412</span>
+          <span class="what">Add the step "Open the confirmation link as the sixth user" with the expected seat-limit screen.</span></li>
+        <li><span class="flag f-approve">APPROVE?</span><span class="area">Link case 412 to GTM-166</span>
+          <span class="what">So the next audit finds it with High confidence.</span></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="sec">
+    <h2>How to improve traceability</h2>
+    <div class="panel">
+      <!-- Only breaks seen in this audit, each with the smallest change that closes it. -->
+      <ul class="items">
+        <li><span class="area">The defect was filed by hand</span>
+          <span class="what">Filing it from the failed or skipped result in the run starts the chain at a case.</span></li>
+        <li><span class="area">The defect links the epic, not the bug</span>
+          <span class="what">Link the bug itself; the epic covers dozens of runs.</span></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="sec">
+    <h2>Data confidence</h2>
+    <div class="panel">
+      <ul class="items">
+        <li><span class="flag f-limit">LIMITATION</span><span class="area">Environment</span>
+          <span class="what">The release run carries environment "staging"; no run on production exists to compare. Not classified as an environment gap.</span></li>
+      </ul>
+    </div>
+  </div>
+
+  <footer>
+    <!-- Provenance: the calls behind each link of the chain, and that Qase was read-only. -->
+    Evidence: <code>qase_get defect 3689</code>, <code>entity = "run" and project = "CODE" and title ~ "GTM-166"</code>,
+    <code>qase_list result run 3311 case_id 412</code>. Qase was read-only; no fix has been applied.
+    Out of scope: who signed off the release (not in the public API).
+    <br>Generated by Qase Quality Supervisor · auditing-escaped-defects skill — a blameless review of the process, not of people. Review before relying on it.
+  </footer>
+
+</div>
+</body>
+</html>
