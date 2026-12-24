@@ -1,0 +1,21 @@
+QUICKSTART.md
+  s_7e017e6f96ce85::t_6b65778ed1034b 170,206
+README.md
+  s_7e017e6f96ce85::t_07b4e9390c957d 90,184,271,273-276
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "6483d7fec1a8e55dcdc2e5988a6441103dbcf84d",
+  "prompts": {},
+  "sessions": {
+    "s_7e017e6f96ce85": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "ba23f88a-63fe-480c-86a0-ae0c2236210f",
+        "model": "unknown"
+      },
+      "human_author": "prostoandrei <avaganov@qase.io>"
+    }
+  }
+}
