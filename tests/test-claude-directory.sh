@@ -121,14 +121,55 @@ check "a new hook file ships, whatever its type or folder" [ -f "$work/with-hook
 check "the Codex and Cursor hook files stay out" \
   [ -z "$(find "$work/with-hook/hooks" -name 'hooks.*.json')" ]
 
-sed -i.bak 's#/hooks/deny-destructive\.sh#/scripts/guard.sh#' hooks/hooks.json && rm hooks/hooks.json.bak
-refuses_missing_hook() { ! bash scripts/build-claude-directory.sh "$work/missing-hook" >/dev/null 2>&1; }
-check "a hook that points at a file that does not ship fails the build" refuses_missing_hook
-git checkout -q hooks/hooks.json
+# Every way a shell can spell the plugin root, and one the build cannot read: a
+# hook it does not understand has to fail too, not pass unchecked.
+refuses_hook() {
+  rm -rf "$work/bad-hook"
+  /usr/bin/python3 - "$1" <<'PY' || return 1
+import json, sys
+hooks = json.load(open("hooks/hooks.json"))
+hooks["hooks"]["PreToolUse"][0]["hooks"][0]["command"] = sys.argv[1]
+json.dump(hooks, open("hooks/hooks.json", "w"))
+PY
+  bash scripts/build-claude-directory.sh "$work/bad-hook" >/dev/null 2>"$work/bad-hook.err"
+  local status=$?
+  git checkout -q hooks/hooks.json
+  [ "$status" -ne 0 ] && grep -q '^FAIL: hooks/hooks.json' "$work/bad-hook.err"
+}
+for command in \
+  '"${CLAUDE_PLUGIN_ROOT}/scripts/guard.sh"' \
+  '"${CLAUDE_PLUGIN_ROOT}"/scripts/guard.sh' \
+  '${CLAUDE_PLUGIN_ROOT:-.}/scripts/guard.sh' \
+  '$CLAUDE_PLUGIN_ROOT/scripts/guard.sh' \
+  'cd "$CLAUDE_PLUGIN_ROOT" && scripts/guard.sh'; do
+  check "a hook that runs a file that does not ship fails the build: $command" refuses_hook "$command"
+done
 
 cp "$REPO_ROOT/assets/logo.png" skills/logo.png && git add skills/logo.png
 refuses_image() { ! bash scripts/build-claude-directory.sh "$work/with-image" >/dev/null 2>&1; }
 check "an image inside a shipped folder fails the build" refuses_image
+
+# The release job's own shell step, taken from the workflow so the two cannot
+# drift, run in a shallow checkout of a tag against a local remote.
+git reset -q --hard "$main_commit" && git branch -q -D claude-directory && git tag v1
+sed -n '/name: Rebuild and push the claude-directory branch/,$p' "$REPO_ROOT/.github/workflows/release.yml" |
+  sed '1,/run: |/d' | sed 's/^          //' > "$work/step.sh"
+check "the release step was found in the workflow" grep -q '^git push origin claude-directory$' "$work/step.sh"
+git clone -q --bare "$repo" "$work/remote.git"
+run_step() {
+  rm -rf "$work/job"
+  git -c advice.detachedHead=false clone -q --depth=1 --branch v1 "file://$work/remote.git" "$work/job" &&
+    (cd "$work/job" && bash -e "$work/step.sh") >/dev/null 2>&1
+}
+remote_branch() { git -C "$work/remote.git" rev-parse -q --verify refs/heads/claude-directory; }
+
+# ls-remote matches a bare name against the end of every ref.
+git -C "$work/remote.git" branch someone/claude-directory "$main_commit"
+check "the release step creates the branch, whatever other branches are called" run_step
+published="$(remote_branch)"
+check "the created branch reaches the remote" [ -n "$published" ]
+check "running the release step again succeeds" run_step
+check "running it again adds no commit" [ "$(remote_branch)" = "$published" ]
 
 if [ "$failures" -gt 0 ]; then
   echo "$failures Claude directory check(s) failed." >&2

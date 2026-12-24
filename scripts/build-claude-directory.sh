@@ -36,23 +36,43 @@ SHIPPED=(
 )
 
 build() {
-  local out="$1" file images missing
+  local out="$1" file images
   while IFS= read -r file; do
     mkdir -p "$out/$(dirname "$file")"
     cp -p "$file" "$out/$file"
   done < <(git ls-files -- "${SHIPPED[@]}")
 
-  # A guard whose file is missing does not block the call it guards.
-  missing="$(grep -oE '\$\{CLAUDE_PLUGIN_ROOT\}/[^"\\[:space:]]+' "$out/hooks/hooks.json" | sort -u |
-    while IFS= read -r file; do
-      file="${file#*\}/}"
-      [ -f "$out/$file" ] || echo "$file"
-    done)"
-  if [ -n "$missing" ]; then
-    echo "FAIL: hooks/hooks.json runs files that would not ship:" >&2
-    echo "$missing" >&2
-    exit 1
-  fi
+  # A guard whose file is missing does not block the call it guards. So a hook that
+  # names the plugin root in a way this cannot read fails the build as well.
+  python3 - "$out" <<'PY'
+import json, os, re, sys
+
+out = sys.argv[1]
+ROOT = "CLAUDE_PLUGIN_ROOT"
+# $ROOT/path, ${ROOT}/path or ${ROOT:-default}/path, with the quotes taken out.
+PATH = re.compile(r"\$(?:%s|\{%s[^}]*\})/([^\s;|&()<>]+)" % (ROOT, ROOT))
+
+def strings(node):
+    if isinstance(node, str):
+        yield node
+    elif isinstance(node, (list, dict)):
+        for child in node.values() if isinstance(node, dict) else node:
+            yield from strings(child)
+
+with open(os.path.join(out, "hooks/hooks.json"), encoding="utf-8") as f:
+    hooks = json.load(f)["hooks"]
+
+problems = []
+for text in strings(hooks):
+    files = PATH.findall(re.sub(r"[\"']", "", text))
+    if len(files) != text.count(ROOT):
+        problems.append(f"cannot tell which file this runs: {text}")
+    problems += [f"would not ship: {file}" for file in files
+                 if not os.path.isfile(os.path.join(out, file))]
+if problems:
+    sys.exit("\n".join(["FAIL: hooks/hooks.json runs files that are not in the build:",
+                        *sorted(set(problems))]))
+PY
 
   python3 - "$out" <<'PY'
 import os, re, sys

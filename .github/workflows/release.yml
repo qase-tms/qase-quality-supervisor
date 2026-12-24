@@ -85,7 +85,8 @@ jobs:
           GIT_COMMITTER_NAME: github-actions[bot]
           GIT_COMMITTER_EMAIL: 41898282+github-actions[bot]@users.noreply.github.com
         run: |
-          existing="$(git ls-remote --heads origin claude-directory)"
+          # The full ref: a bare name also matches someone/claude-directory.
+          existing="$(git ls-remote origin refs/heads/claude-directory)"
           if [ -n "$existing" ]; then
             git fetch --depth=1 origin claude-directory:refs/heads/claude-directory
           fi
