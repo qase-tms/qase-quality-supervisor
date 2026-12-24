@@ -334,6 +334,7 @@ which is the part that degrades.
 │   ├── test-openai-package.sh
 │   ├── test-release-notes.sh
 │   └── test-version-sync.sh
+├── AGENTS.md               # instructions for coding agents working on this repository
 ├── CHANGELOG.md
 ├── LICENSE
 ├── QUICKSTART.md           # install -> first report
