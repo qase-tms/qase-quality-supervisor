@@ -1,0 +1,21 @@
+AGENTS.md
+  s_7e017e6f96ce85::t_6c597c1c339873 1-77
+README.md
+  s_7e017e6f96ce85::t_6c597c1c339873 337
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "743c4524acb9da7117ae32bf5339aead15621236",
+  "prompts": {},
+  "sessions": {
+    "s_7e017e6f96ce85": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "ba23f88a-63fe-480c-86a0-ae0c2236210f",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "prostoandrei <avaganov@qase.io>"
+    }
+  }
+}
