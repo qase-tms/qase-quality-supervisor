@@ -167,7 +167,7 @@ you've seen a sample. Ask directly:
 - "Flag those flaky tests in Qase."
 
 Deletion is blocked outright, in code, and cannot be approved. See
-[SECURITY.md](SECURITY.md).
+[SECURITY.md](https://github.com/qase-tms/qase-quality-supervisor/blob/main/SECURITY.md).
 
 ## If something doesn't work
 
@@ -203,5 +203,5 @@ Two things that look like bugs and aren't, both documented:
 ## Next
 
 - [README.md](README.md) — what each skill does, and the design principles
-- [SECURITY.md](SECURITY.md) — data flow, boundaries, what is and isn't verified,
+- [SECURITY.md](https://github.com/qase-tms/qase-quality-supervisor/blob/main/SECURITY.md) — data flow, boundaries, what is and isn't verified,
   and which of those claims you can re-check yourself

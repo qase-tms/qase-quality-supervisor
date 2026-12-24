@@ -87,7 +87,7 @@ In Cowork, install the packaged `.plugin` file directly, or add this repo as a
 marketplace if your build supports it.
 
 For the ChatGPT and Codex plugin directory, the plugin ships as a separate package
-built from `openai/` (see [docs/releasing.md](docs/releasing.md)). The directory
+built from `openai/` (see [docs/releasing.md](https://github.com/qase-tms/qase-quality-supervisor/blob/main/docs/releasing.md)). The directory
 does not accept hooks, so that package carries the skills and the Qase MCP server
 without the destructive-call guards. Deletions stay gated there by the Qase MCP
 server itself, which deletes nothing without the user's explicit confirmation.
@@ -181,7 +181,7 @@ before 2.1.0, a `qase_triage_defect` that reported linking it never performed.
   bundled `PreToolUse` hook blocks such calls outright, including a `DELETE`
   issued through the `qase_api` escape hatch. This is a technical guard, not
   just a prompt-text promise, and it is tested end to end against a live server.
-  See [SECURITY.md](SECURITY.md).
+  See [SECURITY.md](https://github.com/qase-tms/qase-quality-supervisor/blob/main/SECURITY.md).
 - **Human-in-the-loop.** Bulk writes require a sample and a yes first.
 
 ## What the guard hooks run
@@ -268,76 +268,12 @@ If you run this on Haiku, invoke explicitly — the command for a full sweep, or
 `/quality-supervisor:<skill-name>` for one analysis. Both bypass routing entirely,
 which is the part that degrades.
 
-## Repository layout
+## Source
 
-```
-.
-├── .claude-plugin/
-│   ├── marketplace.json   # marketplace manifest (lists this plugin, source ".")
-│   └── plugin.json        # plugin manifest
-├── .githooks/
-│   └── pre-commit         # opt-in version-sync check (see docs/releasing.md)
-├── .github/workflows/
-│   ├── validate.yml       # CI: manifest validation, secrets scan, hook tests
-│   └── release.yml        # CI: publish a release when a v* tag is pushed
-├── .codex-plugin/          # Codex plugin manifest (skills, MCP, hooks)
-├── .cursor-plugin/         # Cursor plugin manifest (points at the Cursor MCP and hook files)
-├── .mcp.json               # Qase MCP server wiring (Claude Code)
-├── .mcp.codex.json         # the same for Codex
-├── .mcp.cursor.json        # the same for Cursor
-├── agents/
-│   └── quality-supervisor.md
-├── assets/
-│   ├── icon.svg            # plugin icon
-│   └── logo.png            # the same at 512 px, for the OpenAI directory and Cursor
-├── commands/
-│   └── quality-report.md
-├── docs/
-│   ├── gui-smoke-check.md  # 10-minute manual check per GUI client
-│   ├── releasing.md        # version bumps, the pre-commit hook, release checks
-│   └── superpowers/        # design specs and plans behind each iteration
-├── evals/                  # Behaviour eval cases and their Qase mocks — see docs/evals.md
-├── hooks/
-│   ├── hooks.json          # Claude Code: destructive-call guards
-│   ├── hooks.codex.json    # Codex: guards only (see Install)
-│   ├── hooks.cursor.json   # Cursor: the delete guard (see Install)
-│   ├── deny-destructive.sh     # + .ps1 twin, so the guard runs on Windows too
-│   └── deny-destructive-api.sh # + .ps1 twin
-├── openai/
-│   ├── plugin.json         # OpenAI directory package: listing, review test cases
-│   └── mcp.json            # Qase MCP server with OAuth (DCR) for that package
-├── references/
-│   └── qql.md              # verified QQL field/enum reference the skills read
-├── scripts/
-│   ├── verify-plugin.sh    # local verification (also run by CI)
-│   ├── check-version-sync.sh  # asserts every copy of the version agrees
-│   ├── set-version.sh      # bumps all five copies in one command
-│   ├── build-openai-package.sh  # the ZIP for the OpenAI plugin directory
-│   └── release-notes.sh    # extracts a version's CHANGELOG section for a release
-├── skills/
-│   ├── analyzing-test-coverage/
-│   ├── triaging-test-failures/
-│   ├── analyzing-test-flakiness/
-│   ├── assessing-release-readiness/
-│   ├── reporting-quality-pulse/         # + assets/pulse-template.html
-│   ├── analyzing-change-impact/         # + assets/impact-template.html
-│   ├── linking-test-cases/              # + references/ (one reporter-syntax file per ecosystem)
-│   └── prioritizing-automation-candidates/  # + references/data-sources.md (verified QQL and REST forms)
-├── tests/
-│   ├── run-evals.sh        # the eval suite (see docs/evals.md); kept here, it is not for users
-│   ├── test-branding.sh
-│   ├── test-hook-coverage.sh
-│   ├── test-hook-parity.sh
-│   ├── test-deny-destructive.sh
-│   ├── test-openai-package.sh
-│   ├── test-release-notes.sh
-│   └── test-version-sync.sh
-├── CHANGELOG.md
-├── LICENSE
-├── QUICKSTART.md           # install -> first report
-├── README.md
-└── SECURITY.md             # data flow, boundaries, what is verified
-```
+This is the build the Claude plugin directory serves: only what the plugin needs
+at run time. Development happens on the
+[`main` branch](https://github.com/qase-tms/qase-quality-supervisor), which also holds
+the tests, the changelog, the security review and the Codex, Cursor and OpenAI packaging.
 
 `references/qql.md` is not optional reading material: every skill is instructed to
 read it before composing a query, because QQL field names differ per entity and a
