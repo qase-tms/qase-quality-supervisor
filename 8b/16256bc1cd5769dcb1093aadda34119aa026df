@@ -1,0 +1,31 @@
+README.md
+  s_7e017e6f96ce85::t_d00491809d4892 316,330
+docs/releasing.md
+  s_7e017e6f96ce85::t_d00491809d4892 47-48,106-128
+  s_7e017e6f96ce85::t_17a126cf9d8eca 129
+.github/workflows/release.yml
+  s_7e017e6f96ce85::t_d00491809d4892 69-93
+tests/test-claude-directory.sh
+  s_7e017e6f96ce85::t_0813f2ad1485d5 1-111
+scripts/build-claude-directory.sh
+  s_7e017e6f96ce85::t_a8898139ff90ed 1-68,70-71,74-102,112-152
+  s_7e017e6f96ce85::t_0813f2ad1485d5 69,72-73,103-111
+.gitignore
+  s_7e017e6f96ce85::t_d00491809d4892 21-22
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "8b16256bc1cd5769dcb1093aadda34119aa026df",
+  "prompts": {},
+  "sessions": {
+    "s_7e017e6f96ce85": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "ba23f88a-63fe-480c-86a0-ae0c2236210f",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "prostoandrei <avaganov@qase.io>"
+    }
+  }
+}
