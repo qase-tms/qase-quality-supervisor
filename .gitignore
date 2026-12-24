@@ -18,5 +18,6 @@ quality-pulse*.html
 impact-analysis*.html
 
 # The OpenAI plugin package that scripts/build-openai-package.sh writes. Built
-# from the tree on demand and attached to each GitHub release.
+# from the tree on demand and attached to each GitHub release. Also the preview
+# that scripts/build-claude-directory.sh writes.
 dist/

@@ -66,3 +66,29 @@ jobs:
             --title "$GITHUB_REF_NAME — Quality Supervisor" \
             --notes-file release-notes.md \
             --verify-tag
+
+  # The Claude plugin directory tracks the claude-directory branch, not main: it
+  # refuses images and developer files that main keeps. Rebuilt from the tagged
+  # tree, so the directory is only ever offered a released version. A job of its
+  # own, so a failure here can be re-run without publishing the release again.
+  claude-directory:
+    needs: release
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Rebuild and push the claude-directory branch
+        env:
+          GIT_AUTHOR_NAME: github-actions[bot]
+          GIT_AUTHOR_EMAIL: 41898282+github-actions[bot]@users.noreply.github.com
+          GIT_COMMITTER_NAME: github-actions[bot]
+          GIT_COMMITTER_EMAIL: 41898282+github-actions[bot]@users.noreply.github.com
+        run: |
+          # The full ref: a bare name also matches someone/claude-directory.
+          existing="$(git ls-remote origin refs/heads/claude-directory)"
+          if [ -n "$existing" ]; then
+            git fetch --depth=1 origin claude-directory:refs/heads/claude-directory
+          fi
+          bash scripts/build-claude-directory.sh --commit
+          git push origin claude-directory
