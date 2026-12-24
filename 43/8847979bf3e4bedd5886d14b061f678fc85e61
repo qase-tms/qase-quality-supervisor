@@ -1,0 +1,24 @@
+.github/workflows/release.yml
+  s_3c7278c24a9766::t_c737292665cc4a 88-89
+scripts/build-claude-directory.sh
+  s_3c7278c24a9766::t_c737292665cc4a 39,45-75
+tests/test-claude-directory.sh
+  s_3c7278c24a9766::t_2abacf1ee8a0f6 124-146,152-172
+  s_3c7278c24a9766::t_203bbcc7b68eee 173
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "438847979bf3e4bedd5886d14b061f678fc85e61",
+  "prompts": {},
+  "sessions": {
+    "s_3c7278c24a9766": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "cd24938d-c560-4a2f-bcd1-95ff7d093016",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "prostoandrei <avaganov@qase.io>"
+    }
+  }
+}
