@@ -20,7 +20,6 @@ REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 cd "$REPO_ROOT"
 
 # An allowlist, so a new developer file stays out unless someone adds it here.
-# Hooks are added below: only hooks.json and the scripts it runs.
 SHIPPED=(
   .claude-plugin/plugin.json
   .claude-plugin/marketplace.json
@@ -30,20 +29,30 @@ SHIPPED=(
   QUICKSTART.md
   agents
   commands
+  hooks
+  ':!hooks/hooks.*.json' # the Codex and Cursor hook files
   references
   skills
 )
 
 build() {
-  local out="$1" file images
+  local out="$1" file images missing
   while IFS= read -r file; do
     mkdir -p "$out/$(dirname "$file")"
     cp -p "$file" "$out/$file"
-  done < <(
-    git ls-files -- "${SHIPPED[@]}"
-    echo hooks/hooks.json
-    grep -oE 'hooks/[A-Za-z0-9._-]+\.(sh|ps1)' hooks/hooks.json | sort -u
-  )
+  done < <(git ls-files -- "${SHIPPED[@]}")
+
+  # A guard whose file is missing does not block the call it guards.
+  missing="$(grep -oE '\$\{CLAUDE_PLUGIN_ROOT\}/[^"\\[:space:]]+' "$out/hooks/hooks.json" | sort -u |
+    while IFS= read -r file; do
+      file="${file#*\}/}"
+      [ -f "$out/$file" ] || echo "$file"
+    done)"
+  if [ -n "$missing" ]; then
+    echo "FAIL: hooks/hooks.json runs files that would not ship:" >&2
+    echo "$missing" >&2
+    exit 1
+  fi
 
   python3 - "$out" <<'PY'
 import os, re, sys
@@ -144,7 +153,30 @@ if [ -n "$parent" ] && [ "$(git rev-parse "$parent^{tree}")" = "$tree" ]; then
   exit 0
 fi
 
-version="$(sed -nE 's/.*"version"[[:space:]]*:[[:space:]]*"([^"]+)".*/\1/p' .claude-plugin/plugin.json | head -1)"
+version_of() {
+  git show "$1:.claude-plugin/plugin.json" |
+    python3 -c 'import json, sys; print(json.load(sys.stdin)["version"])'
+}
+version="$(version_of HEAD)"
+
+# Re-running an old release job, or tagging an old line late, must not take the
+# listing back to an older version.
+if [ -n "$parent" ]; then
+  current="$(version_of "$parent")"
+  python3 - "$version" "$current" <<'PY' || exit 1
+import sys
+
+def order(version):
+    core, _, pre = version.partition("-")
+    return ([int(n) for n in core.split(".")], not pre,
+            [(0, int(p), "") if p.isdigit() else (1, 0, p) for p in pre.split(".")])
+
+new, current = sys.argv[1:]
+if order(new) < order(current):
+    sys.exit(f"FAIL: the branch already holds {current}, which is newer than {new}.")
+PY
+fi
+
 commit="$(git commit-tree "$tree" ${parent:+-p "$parent"} \
   -m "build: Quality Supervisor $version for the Claude plugin directory" \
   -m "Built by scripts/build-claude-directory.sh from $(git rev-parse HEAD).")"

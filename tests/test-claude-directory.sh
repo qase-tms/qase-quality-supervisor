@@ -100,6 +100,32 @@ bash scripts/build-claude-directory.sh --commit >/dev/null
 check "a changed tree is added on top of the last build" \
   [ "$(git rev-parse claude-directory^)" = "$first" ]
 
+set_version() {
+  sed -i.bak -E "s/(\"version\": \")[^\"]+/\\1$1/" .claude-plugin/plugin.json && rm .claude-plugin/plugin.json.bak
+  git -c commit.gpgsign=false commit -qam "$1"
+}
+set_version 9.10.0
+check "a newer version is added" bash scripts/build-claude-directory.sh --commit
+newest="$(git rev-parse claude-directory)"
+# 9.9.0 sorts after 9.10.0 as text, so this also catches a string comparison.
+set_version 9.9.0
+refuses_older() {
+  ! bash scripts/build-claude-directory.sh --commit >/dev/null 2>&1 &&
+    [ "$(git rev-parse claude-directory)" = "$newest" ]
+}
+check "an older version is refused and the branch does not move" refuses_older
+
+mkdir hooks/lib && echo 'exit 0' > hooks/lib/helper.py && git add hooks/lib
+bash scripts/build-claude-directory.sh "$work/with-hook" >/dev/null
+check "a new hook file ships, whatever its type or folder" [ -f "$work/with-hook/hooks/lib/helper.py" ]
+check "the Codex and Cursor hook files stay out" \
+  [ -z "$(find "$work/with-hook/hooks" -name 'hooks.*.json')" ]
+
+sed -i.bak 's#/hooks/deny-destructive\.sh#/scripts/guard.sh#' hooks/hooks.json && rm hooks/hooks.json.bak
+refuses_missing_hook() { ! bash scripts/build-claude-directory.sh "$work/missing-hook" >/dev/null 2>&1; }
+check "a hook that points at a file that does not ship fails the build" refuses_missing_hook
+git checkout -q hooks/hooks.json
+
 cp "$REPO_ROOT/assets/logo.png" skills/logo.png && git add skills/logo.png
 refuses_image() { ! bash scripts/build-claude-directory.sh "$work/with-image" >/dev/null 2>&1; }
 check "an image inside a shipped folder fails the build" refuses_image

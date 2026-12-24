@@ -123,9 +123,12 @@ bash tests/test-claude-directory.sh          # what must and must not ship
 - **Do not edit `claude-directory` by hand, and never merge it into `main`.** The next
   release overwrites the edit, and the merge would delete the tests, evals and CI.
 - **A new top-level folder does not ship until you list it** in `SHIPPED` in the
-  script. New files inside `skills/`, `agents/`, `commands/` and `references/` do.
+  script. New files inside `skills/`, `agents/`, `commands/`, `hooks/` and
+  `references/` do, apart from the Codex and Cursor hook files.
 - **An image in a shipped folder fails the build**, in CI as well, because the
-  directory would refuse the version.
+  directory would refuse the version. So does a hook whose script would not ship.
+- **The branch never goes back to an older version.** Re-running an old release's job,
+  or tagging a fix for an old version late, fails that job and leaves the branch alone.
 
 ## Updating the OpenAI plugin directory listing
 
