@@ -1,0 +1,14 @@
+{
+  "input": {
+    "entity": "defect",
+    "code": "DEMO",
+    "id": "306",
+    "fields": [
+      "*"
+    ]
+  },
+  "output": "```json\n{\n  \"defect_id\": 306,\n  \"title\": \"Changing the account email leaves other sessions signed in\",\n  \"severity\": \"major\",\n  \"status\": \"open\",\n  \"created_at\": \"2026-10-14T09:12:00+00:00\",\n  \"actual_result\": \"1. Sign in on two browsers. 2. In browser A, change the account email and confirm it. 3. Reload browser B. Actual: browser B is still signed in with the old session. Expected: every other session is signed out.\",\n  \"external_data\": \"{\\\"jira-cloud\\\":{\\\"key\\\":\\\"SHOP-88\\\",\\\"id\\\":\\\"20088\\\"}}\"\n}\n```",
+  "verdict": "ok",
+  "recordedAt": "2026-12-15T14:22:22.687Z",
+  "model": "claude-haiku-4-5"
+}

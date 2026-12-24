@@ -1,0 +1,9 @@
+{
+  "input": {
+    "query": "SELECT (caseId, status, COUNT(*), MAX(ended)) entity = \"result\" and project = \"DEMO\" and caseId = 6 GROUP BY caseId, status"
+  },
+  "output": "```json\n{\n  \"total\": 1,\n  \"entities\": [\n    {\n      \"case_id\": 6,\n      \"status\": 1,\n      \"count_all\": 1,\n      \"end_time\": \"2026-09-29T11:00:00+00:00\"\n    }\n  ]\n}\n```",
+  "verdict": "ok",
+  "recordedAt": "2026-12-15T13:25:13.255Z",
+  "model": "claude-haiku-4-5"
+}

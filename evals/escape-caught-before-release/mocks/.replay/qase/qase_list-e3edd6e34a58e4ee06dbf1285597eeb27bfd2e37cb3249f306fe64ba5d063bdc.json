@@ -1,0 +1,14 @@
+{
+  "input": {
+    "entity": "case",
+    "code": "DEMO",
+    "fields": [
+      "*"
+    ],
+    "limit": 25
+  },
+  "output": "```json\n{\n  \"entity\": \"case\",\n  \"total\": 12,\n  \"count\": 12,\n  \"offset\": 0,\n  \"order\": \"newest\",\n  \"next_offset\": null,\n  \"items\": [\n    {\n      \"id\": 12,\n      \"title\": \"Account: change email\",\n      \"suite_id\": 3,\n      \"created_at\": \"2026-03-02T00:00:00+00:00\",\n      \"updated_at\": \"2026-05-20T00:00:00+00:00\"\n    },\n    {\n      \"id\": 11,\n      \"title\": \"Account: delete my data\",\n      \"suite_id\": 3,\n      \"created_at\": \"2026-03-02T00:00:00+00:00\",\n      \"updated_at\": \"2026-05-20T00:00:00+00:00\"\n    },\n    {\n      \"id\": 10,\n      \"title\": \"Search: saved filters\",\n      \"suite_id\": 2,\n      \"created_at\": \"2026-03-02T00:00:00+00:00\",\n      \"updated_at\": \"2026-05-20T00:00:00+00:00\"\n    },\n    {\n      \"id\": 9,\n      \"title\": \"Export: CSV download\",\n      \"suite_id\": 2,\n      \"created_at\": \"2026-03-02T00:00:00+00:00\",\n      \"updated_at\": \"2026-09-20T16:40:00+00:00\"\n    },\n    {\n      \"id\": 8,\n      \"title\": \"Search: sort by price\",\n      \"suite_id\": 2,\n      \"created_at\": \"2026-03-02T00:00:00+00:00\",\n      \"updated_at\": \"2026-05-20T00:00:00+00:00\"\n    },\n    {\n      \"id\": 7,\n      \"title\": \"Search: filter by tag\",\n      \"suite_id\": 2,\n      \"created_at\": \"2026-03-02T00:00:00+00:00\",\n      \"updated_at\": \"2026-05-20T00:00:00+00:00\"\n    },\n    {\n      \"id\": 6,\n      \"title\": \"Checkout: guest order\",\n      \"suite_id\": 1,\n      \"created_at\": \"2026-03-02T00:00:00+00:00\",\n      \"updated_at\": \"2026-05-20T00:00:00+00:00\"\n    },\n    {\n      \"id\": 5,\n      \"title\": \"Checkout: empty cart\",\n      \"suite_id\": 1,\n      \"created_at\": \"2026-03-02T00:00:00+00:00\",\n      \"updated_at\": \"2026-05-20T00:00:00+00:00\"\n    },\n    {\n      \"id\": 4,\n      \"title\": \"Checkout: apply promo code\",\n      \"suite_id\": 1,\n      \"created_at\": \"2026-03-02T00:00:00+00:00\",\n      \"updated_at\": \"2026-05-20T00:00:00+00:00\"\n    },\n    {\n      \"id\": 3,\n      \"title\": \"Checkout: tax calculation\",\n      \"suite_id\": 1,\n      \"created_at\": \"2026-03-02T00:00:00+00:00\",\n      \"updated_at\": \"2026-05-20T00:00:00+00:00\"\n    },\n    {\n      \"id\": 2,\n      \"title\": \"Login: SSO redirect\",\n      \"suite_id\": 2,\n      \"created_at\": \"2026-03-02T00:00:00+00:00\",\n      \"updated_at\": \"2026-05-20T00:00:00+00:00\"\n    },\n    {\n      \"id\": 1,\n      \"title\": \"Checkout: cart totals\",\n      \"suite_id\": 1,\n      \"created_at\": \"2026-03-02T00:00:00+00:00\",\n      \"updated_at\": \"2026-05-20T00:00:00+00:00\"\n    }\n  ]\n}\n```",
+  "verdict": "ok",
+  "recordedAt": "2026-12-15T13:23:49.508Z",
+  "model": "claude-haiku-4-5"
+}

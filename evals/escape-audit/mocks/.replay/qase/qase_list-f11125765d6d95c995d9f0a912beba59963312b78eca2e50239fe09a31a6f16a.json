@@ -1,0 +1,17 @@
+{
+  "input": {
+    "entity": "case",
+    "code": "DEMO",
+    "filters": {
+      "external_issues_type": "jira-cloud",
+      "external_issues_ids": [
+        "SHOP-88"
+      ]
+    },
+    "include": "external_issues"
+  },
+  "output": "{\"entity\":\"case\",\"total\":0,\"count\":0,\"offset\":0,\"order\":\"newest\",\"next_offset\":null,\"items\":[]}",
+  "verdict": "ok",
+  "recordedAt": "2026-12-15T14:22:28.869Z",
+  "model": "claude-haiku-4-5"
+}

@@ -1,0 +1,10 @@
+{
+  "input": {
+    "entity": "suite",
+    "code": "DEMO"
+  },
+  "output": "```json\n{\n  \"entity\": \"suite\",\n  \"total\": 4,\n  \"count\": 4,\n  \"offset\": 0,\n  \"order\": \"newest\",\n  \"next_offset\": null,\n  \"items\": [\n    {\n      \"id\": 1,\n      \"title\": \"Checkout\"\n    },\n    {\n      \"id\": 2,\n      \"title\": \"Search\"\n    },\n    {\n      \"id\": 3,\n      \"title\": \"Account\"\n    },\n    {\n      \"id\": 4,\n      \"title\": \"Payments\"\n    }\n  ]\n}\n```",
+  "verdict": "ok",
+  "recordedAt": "2026-12-15T13:29:31.913Z",
+  "model": "claude-haiku-4-5"
+}

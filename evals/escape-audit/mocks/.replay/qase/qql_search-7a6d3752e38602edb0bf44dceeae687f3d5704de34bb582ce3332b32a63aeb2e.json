@@ -1,0 +1,9 @@
+{
+  "input": {
+    "query": "SELECT (id, title, COUNT(*)) entity = \"run\" and project = \"DEMO\" and title ~ \"SHOP-88\" GROUP BY id, title"
+  },
+  "output": "```json\n{\n  \"total\": 1,\n  \"entities\": [\n    {\n      \"id\": 4921,\n      \"title\": \"SHOP-88 Account settings check\",\n      \"count_all\": 1\n    }\n  ]\n}\n```",
+  "verdict": "ok",
+  "recordedAt": "2026-12-15T14:29:30.349Z",
+  "model": "claude-haiku-4-5"
+}

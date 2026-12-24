@@ -1,0 +1,17 @@
+{
+  "input": {
+    "entity": "result",
+    "code": "DEMO",
+    "filters": {
+      "run": "4920",
+      "case_id": "3"
+    },
+    "fields": [
+      "*"
+    ]
+  },
+  "output": "```json\n{\n  \"entity\": \"result\",\n  \"total\": 1,\n  \"count\": 1,\n  \"offset\": 0,\n  \"order\": \"newest\",\n  \"next_offset\": null,\n  \"items\": [\n    {\n      \"id\": 1,\n      \"run_id\": 4920,\n      \"case_id\": 3,\n      \"status\": \"failed\",\n      \"end_time\": \"2026-09-29T14:20:00+00:00\",\n      \"hash\": \"3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c\",\n      \"comment\": \"tax stays at the German rate after switching to France\"\n    }\n  ]\n}\n```",
+  "verdict": "ok",
+  "recordedAt": "2026-12-15T13:29:40.422Z",
+  "model": "claude-haiku-4-5"
+}

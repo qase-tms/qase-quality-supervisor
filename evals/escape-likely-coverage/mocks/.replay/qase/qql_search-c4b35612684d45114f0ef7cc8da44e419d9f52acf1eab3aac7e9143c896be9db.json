@@ -1,0 +1,9 @@
+{
+  "input": {
+    "query": "SELECT (id, title, created, updated) entity = \"case\" and project = \"DEMO\" and (title ~ \"promo\" or title ~ \"discount\" or title ~ \"expired\" or title ~ \"code\")"
+  },
+  "output": "```json\n{\n  \"total\": 1,\n  \"entities\": [\n    {\n      \"id\": \"DEMO-4\",\n      \"title\": \"Checkout: apply promo code\",\n      \"created\": \"2026-03-02\",\n      \"updated\": \"2026-05-20\"\n    }\n  ]\n}\n```",
+  "verdict": "ok",
+  "recordedAt": "2026-12-15T13:27:03.752Z",
+  "model": "claude-haiku-4-5"
+}

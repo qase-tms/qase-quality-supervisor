@@ -86,11 +86,12 @@ is the title and steps of a case the user chose to create from a test. These gat
 are prompt-level, like the other write gates; the destructive-call guards below
 still apply to it.
 
-**Two other skills write a file.** `reporting-quality-pulse` and
-`analyzing-change-impact` render their reports as self-contained HTML —
-`quality-pulse-<CODE>-<date>.html` and `impact-analysis-<branch>-<date>.html` — in the
+**Three other skills write a file.** `reporting-quality-pulse`,
+`analyzing-change-impact` and `auditing-escaped-defects` render their reports as
+self-contained HTML — `quality-pulse-<CODE>-<date>.html`,
+`impact-analysis-<branch>-<date>.html` and `escape-audit-<defect>-<date>.html` — in the
 working directory, or wherever the user asks. Those reports stay local and go
-nowhere on their own. Both skills are instructed not to write outside that directory
+nowhere on their own. All three skills are instructed not to write outside that directory
 and to ask before overwriting.
 
 **One skill computes in a local script.** `prioritizing-automation-candidates` saves
@@ -128,7 +129,7 @@ more through this plugin than through the product.
 Writes the skills may propose: `qase_case_create`, `qase_case_update`,
 `qase_case_bulk_create`, `qase_suite_create`, `qase_defect_create`,
 `qase_triage_defect`, `qase_result_record`, `qase_regression_run`,
-`qase_run_create`, `qase_milestone_create`, `qase_ci_report`,
+`qase_run_create`, `qase_milestone_create`, `qase_plan_update`, `qase_ci_report`,
 `qase_external_issue_link`.
 
 Every skill requires the user to approve before any of them runs, and each states

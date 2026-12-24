@@ -1,0 +1,16 @@
+{
+  "input": {
+    "entity": "case",
+    "code": "DEMO",
+    "filters": {
+      "suite_id": 1
+    },
+    "fields": [
+      "*"
+    ]
+  },
+  "output": "```json\n{\n  \"entity\": \"case\",\n  \"total\": 6,\n  \"count\": 6,\n  \"offset\": 0,\n  \"order\": \"newest\",\n  \"next_offset\": null,\n  \"items\": [\n    {\n      \"case_id\": 1,\n      \"title\": \"Checkout: cart totals\",\n      \"suite_id\": 1,\n      \"created_at\": \"2026-03-02\",\n      \"updated_at\": \"2026-05-20\"\n    },\n    {\n      \"case_id\": 3,\n      \"title\": \"Checkout: tax calculation\",\n      \"suite_id\": 1,\n      \"created_at\": \"2026-03-02\",\n      \"updated_at\": \"2026-05-20\"\n    },\n    {\n      \"case_id\": 4,\n      \"title\": \"Checkout: apply promo code\",\n      \"suite_id\": 1,\n      \"created_at\": \"2026-03-02\",\n      \"updated_at\": \"2026-05-20\"\n    },\n    {\n      \"case_id\": 5,\n      \"title\": \"Checkout: empty cart\",\n      \"suite_id\": 1,\n      \"created_at\": \"2026-03-02\",\n      \"updated_at\": \"2026-05-20\"\n    },\n    {\n      \"case_id\": 6,\n      \"title\": \"Checkout: guest order\",\n      \"suite_id\": 1,\n      \"created_at\": \"2026-03-02\",\n      \"updated_at\": \"2026-05-20\"\n    }\n  ]\n}\n```",
+  "verdict": "ok",
+  "recordedAt": "2026-12-15T13:26:34.899Z",
+  "model": "claude-haiku-4-5"
+}

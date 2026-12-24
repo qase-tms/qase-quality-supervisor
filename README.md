@@ -24,6 +24,7 @@ add it once and install (and update) `quality-supervisor` from it.
 | Skill | `analyzing-change-impact` | Diff a branch, trace what it reaches, and produce a QA impact analysis + regression/new checklist grounded in existing cases. |
 | Skill | `linking-test-cases` | Match a repo's autotests to Qase cases by meaning and, after you confirm, write the case IDs into the tests and mark the cases Automated. |
 | Skill | `prioritizing-automation-candidates` | Rank manual cases by the manual QA time automating them would save; recommend the layer (e2e/API/unit) and, from your team's hours per test, ROI, payback and what a budget buys. |
+| Skill | `auditing-escaped-defects` | Explain why a production defect got past testing: rebuild ticket → cases → release runs → results as of the release date, name the escape type with its evidence and confidence, and render a blameless HTML report. |
 | Agent | `quality-supervisor` | Orchestrator that routes a quality question to the right skill(s) and rolls up results. |
 | Command | `/quality-supervisor:quality-report` | Read-only consolidated sweep: coverage + flakiness + triage + readiness. |
 
@@ -39,9 +40,9 @@ In Claude Code:
 /plugin install quality-supervisor@quality-supervisor
 ```
 
-After a restart, `/plugin` reports the inventory as **9 skills, 1 agent, 1
-PreToolUse hook**. Nine because the CLI counts the `quality-report` command under
-`Skills`; eight skills plus one command is what actually ships.
+After a restart, `/plugin` reports the inventory as **10 skills, 1 agent, 1
+PreToolUse hook**. Ten because the CLI counts the `quality-report` command under
+`Skills`; nine skills plus one command is what actually ships.
 
 In Codex:
 
@@ -50,7 +51,7 @@ codex plugin marketplace add qase-tms/qase-quality-supervisor
 codex plugin add quality-supervisor@quality-supervisor
 ```
 
-The eight skills arrive namespaced as `quality-supervisor:<skill>` — invoke one with
+The nine skills arrive namespaced as `quality-supervisor:<skill>` — invoke one with
 `$quality-supervisor:analyzing-test-coverage`, or just describe the problem and let
 Codex route to it. The Qase MCP server is registered from `.mcp.codex.json`
 automatically; authenticate it once with `codex mcp login qase`. On the EU
@@ -169,7 +170,9 @@ before 2.1.0, a `qase_triage_defect` that reported linking it never performed.
 > writes through the `_create` / `_update` tools (`qase_case_create`,
 > `qase_case_update`, `qase_suite_create`, …), `qase_case_bulk_create`,
 > `qase_result_record`, `qase_triage_defect`, `qase_regression_run` and
-> `qase_ci_report`. They do not use `qase_api` or the `*_upsert` tools, which the
+> `qase_ci_report`. `auditing-escaped-defects` also needs **3.5.4 or newer**, for
+> the case filter by external issue, and may write through `qase_plan_update` and
+> `qase_external_issue_link` after approval. They do not use `qase_api` or the `*_upsert` tools, which the
 > server deprecated in 3.4.0 and removes after 4.0.0.
 
 ## Design principles
@@ -251,6 +254,7 @@ way the command does:
 /quality-supervisor:analyzing-change-impact
 /quality-supervisor:linking-test-cases
 /quality-supervisor:prioritizing-automation-candidates
+/quality-supervisor:auditing-escaped-defects
 ```
 
 Use these when you want one specific analysis rather than the whole sweep, and
@@ -323,7 +327,8 @@ which is the part that degrades.
 │   ├── reporting-quality-pulse/         # + assets/pulse-template.html
 │   ├── analyzing-change-impact/         # + assets/impact-template.html
 │   ├── linking-test-cases/              # + references/ (one reporter-syntax file per ecosystem)
-│   └── prioritizing-automation-candidates/  # + references/data-sources.md (verified QQL and REST forms)
+│   ├── prioritizing-automation-candidates/  # + references/data-sources.md (verified QQL and REST forms)
+│   └── auditing-escaped-defects/        # + assets/escape-template.html, references/data-sources.md
 ├── tests/
 │   ├── run-evals.sh        # the eval suite (see docs/evals.md); kept here, it is not for users
 │   ├── test-branding.sh

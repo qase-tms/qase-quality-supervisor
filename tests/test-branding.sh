@@ -62,6 +62,11 @@ expect_signature "skills/analyzing-change-impact/assets/impact-template.html" \
 # the one output that leaves the machine.
 expect_signature "skills/analyzing-change-impact/SKILL.md" \
   "analyzing-change-impact skill" 2
+expect_signature "skills/auditing-escaped-defects/assets/escape-template.html" \
+  "auditing-escaped-defects skill" 2
+# Three in SKILL.md: the carry-through requirement, and both ends of the chat summary.
+expect_signature "skills/auditing-escaped-defects/SKILL.md" \
+  "auditing-escaped-defects skill" 3
 
 # The consolidated report signs itself at each end as the command — never as the
 # four skills it folds in.

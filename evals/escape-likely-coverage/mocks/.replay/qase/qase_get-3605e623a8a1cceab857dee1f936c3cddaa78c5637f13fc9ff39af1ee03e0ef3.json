@@ -1,0 +1,14 @@
+{
+  "input": {
+    "entity": "defect",
+    "id": "307",
+    "code": "DEMO",
+    "fields": [
+      "*"
+    ]
+  },
+  "output": "```json\n{\n  \"defect_id\": 307,\n  \"title\": \"Expired promo code is still accepted at checkout\",\n  \"severity\": \"major\",\n  \"status\": \"open\",\n  \"created_at\": \"2026-10-09T10:00:00+00:00\",\n  \"actual_result\": \"Apply a promo code whose end date has passed. Actual: the discount is applied. Expected: the code is refused as expired.\",\n  \"external_data\": \"{}\",\n  \"project_code\": \"DEMO\"\n}\n```",
+  "verdict": "ok",
+  "recordedAt": "2026-12-15T13:26:23.272Z",
+  "model": "claude-haiku-4-5"
+}

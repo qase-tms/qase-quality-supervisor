@@ -1,0 +1,14 @@
+{
+  "input": {
+    "entity": "case",
+    "id": "4",
+    "code": "DEMO",
+    "fields": [
+      "*"
+    ]
+  },
+  "output": "```json\n{\n  \"case_id\": 4,\n  \"title\": \"Checkout: apply promo code\",\n  \"suite_id\": 1,\n  \"created_at\": \"2026-03-02\",\n  \"updated_at\": \"2026-05-20\",\n  \"steps\": [\n    {\n      \"action\": \"Add an item to the cart.\"\n    },\n    {\n      \"action\": \"Enter the valid code SAVE10 and apply it.\",\n      \"expected_result\": \"the total drops by 10%\"\n    }\n  ]\n}\n```",
+  "verdict": "ok",
+  "recordedAt": "2026-12-15T13:26:49.309Z",
+  "model": "claude-haiku-4-5"
+}

@@ -1,0 +1,9 @@
+{
+  "input": {
+    "query": "SELECT (isAutotest, COUNT(id), MAX(started)) entity = \"run\" and project = \"DEMO\" and started >= now(\"-365d\") GROUP BY isAutotest"
+  },
+  "output": "```json\n{\n  \"total\": 2,\n  \"entities\": [\n    {\n      \"isAutotest\": \"true\",\n      \"count_id\": 40,\n      \"max_started\": \"2026-11-19T22:00:00+00:00\"\n    },\n    {\n      \"isAutotest\": \"false\",\n      \"count_id\": 12,\n      \"max_started\": \"2026-11-14T10:05:00+00:00\"\n    }\n  ]\n}\n```",
+  "verdict": "ok",
+  "recordedAt": "2026-12-15T15:58:31.989Z",
+  "model": "claude-haiku-4-5"
+}

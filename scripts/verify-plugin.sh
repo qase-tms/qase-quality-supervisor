@@ -129,8 +129,8 @@ echo "==> Checking component inventory"
 details="$(claude plugin details quality-supervisor)"
 echo "$details"
 
-if ! echo "$details" | grep -qE 'Skills \(9\)'; then
-  echo "FAIL: expected 9 skills (analyzing-test-coverage, triaging-test-failures, analyzing-test-flakiness, assessing-release-readiness, reporting-quality-pulse, analyzing-change-impact, linking-test-cases, prioritizing-automation-candidates, quality-report), got:" >&2
+if ! echo "$details" | grep -qE 'Skills \(10\)'; then
+  echo "FAIL: expected 10 skills (analyzing-test-coverage, triaging-test-failures, analyzing-test-flakiness, assessing-release-readiness, reporting-quality-pulse, analyzing-change-impact, linking-test-cases, prioritizing-automation-candidates, auditing-escaped-defects, quality-report), got:" >&2
   echo "$details" | grep 'Skills' >&2 || true
   exit 1
 fi
@@ -144,6 +144,7 @@ expected_skills=(
   analyzing-change-impact
   linking-test-cases
   prioritizing-automation-candidates
+  auditing-escaped-defects
   quality-report
 )
 for skill in "${expected_skills[@]}"; do

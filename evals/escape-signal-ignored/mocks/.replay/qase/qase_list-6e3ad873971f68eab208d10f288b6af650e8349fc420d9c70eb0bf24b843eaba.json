@@ -1,0 +1,17 @@
+{
+  "input": {
+    "entity": "case",
+    "code": "DEMO",
+    "filters": {
+      "external_issues_type": "jira-cloud",
+      "external_issues_ids": [
+        "SHOP-95"
+      ]
+    },
+    "include": "external_issues"
+  },
+  "output": "```json\n{\n  \"entity\": \"case\",\n  \"total\": 1,\n  \"count\": 1,\n  \"offset\": 0,\n  \"order\": \"newest\",\n  \"next_offset\": null,\n  \"items\": [\n    {\n      \"id\": 3,\n      \"title\": \"Checkout: tax calculation\",\n      \"external_issues\": [\n        {\n          \"type\": \"jira-cloud\",\n          \"issues\": [\n            {\n              \"id\": \"SHOP-95\",\n              \"link\": \"https://example.atlassian.net/browse/SHOP-95\"\n            }\n          ]\n        }\n      ]\n    }\n  ]\n}\n```",
+  "verdict": "ok",
+  "recordedAt": "2026-12-15T13:29:27.913Z",
+  "model": "claude-haiku-4-5"
+}

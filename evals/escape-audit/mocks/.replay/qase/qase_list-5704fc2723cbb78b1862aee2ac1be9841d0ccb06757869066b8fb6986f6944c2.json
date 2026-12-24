@@ -1,0 +1,14 @@
+{
+  "input": {
+    "entity": "case",
+    "code": "DEMO",
+    "limit": 20,
+    "fields": [
+      "*"
+    ]
+  },
+  "output": "```json\n{\n  \"entity\": \"case\",\n  \"total\": 12,\n  \"count\": 12,\n  \"offset\": 0,\n  \"order\": \"newest\",\n  \"next_offset\": null,\n  \"items\": [\n    {\n      \"case_id\": 12,\n      \"title\": \"Account: change email\",\n      \"suite_id\": 3,\n      \"automation\": \"manual\",\n      \"created_at\": \"2026-03-02T10:00:00+00:00\",\n      \"updated_at\": \"2026-05-20T10:00:00+00:00\"\n    },\n    {\n      \"case_id\": 11,\n      \"title\": \"Account: delete my data\",\n      \"suite_id\": 3,\n      \"automation\": \"manual\",\n      \"created_at\": \"2026-03-02T10:00:00+00:00\",\n      \"updated_at\": \"2026-05-20T10:00:00+00:00\"\n    },\n    {\n      \"case_id\": 10,\n      \"suite_id\": 1,\n      \"automation\": \"manual\",\n      \"created_at\": \"2026-03-02T10:00:00+00:00\",\n      \"updated_at\": \"2026-05-20T10:00:00+00:00\"\n    },\n    {\n      \"case_id\": 9,\n      \"suite_id\": 2,\n      \"automation\": \"manual\",\n      \"created_at\": \"2026-03-02T10:00:00+00:00\",\n      \"updated_at\": \"2026-05-20T10:00:00+00:00\"\n    },\n    {\n      \"case_id\": 8,\n      \"suite_id\": 1,\n      \"automation\": \"manual\",\n      \"created_at\": \"2026-03-02T10:00:00+00:00\",\n      \"updated_at\": \"2026-05-20T10:00:00+00:00\"\n    },\n    {\n      \"case_id\": 7,\n      \"suite_id\": 2,\n      \"automation\": \"manual\",\n      \"created_at\": \"2026-03-02T10:00:00+00:00\",\n      \"updated_at\": \"2026-05-20T10:00:00+00:00\"\n    },\n    {\n      \"case_id\": 6,\n      \"suite_id\": 1,\n      \"automation\": \"manual\",\n      \"created_at\": \"2026-03-02T10:00:00+00:00\",\n      \"updated_at\": \"2026-05-20T10:00:00+00:00\"\n    },\n    {\n      \"case_id\": 5,\n      \"suite_id\": 2,\n      \"automation\": \"manual\",\n      \"created_at\": \"2026-03-02T10:00:00+00:00\",\n      \"updated_at\": \"2026-05-20T10:00:00+00:00\"\n    },\n    {\n      \"case_id\": 4,\n      \"suite_id\": 1,\n      \"automation\": \"manual\",\n      \"created_at\": \"2026-03-02T10:00:00+00:00\",\n      \"updated_at\": \"2026-05-20T10:00:00+00:00\"\n    },\n    {\n      \"case_id\": 3,\n      \"suite_id\": 2,\n      \"automation\": \"manual\",\n      \"created_at\": \"2026-03-02T10:00:00+00:00\",\n      \"updated_at\": \"2026-05-20T10:00:00+00:00\"\n    },\n    {\n      \"case_id\": 2,\n      \"suite_id\": 1,\n      \"automation\": \"manual\",\n      \"created_at\": \"2026-03-02T10:00:00+00:00\",\n      \"updated_at\": \"2026-05-20T10:00:00+00:00\"\n    },\n    {\n      \"case_id\": 1,\n      \"suite_id\": 1,\n      \"automation\": \"manual\",\n      \"created_at\": \"2026-03-02T10:00:00+00:00\",\n      \"updated_at\": \"2026-05-20T10:00:00+00:00\"\n    }\n  ]\n}\n```",
+  "verdict": "ok",
+  "recordedAt": "2026-12-15T14:23:15.424Z",
+  "model": "claude-haiku-4-5"
+}

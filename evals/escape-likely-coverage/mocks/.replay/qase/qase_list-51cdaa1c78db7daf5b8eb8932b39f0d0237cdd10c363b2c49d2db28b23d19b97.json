@@ -1,0 +1,17 @@
+{
+  "input": {
+    "entity": "result",
+    "code": "DEMO",
+    "filters": {
+      "run": 4920,
+      "case_id": 4
+    },
+    "fields": [
+      "*"
+    ]
+  },
+  "output": "```json\n{\n  \"entity\": \"result\",\n  \"total\": 1,\n  \"count\": 1,\n  \"offset\": 0,\n  \"order\": \"newest\",\n  \"next_offset\": null,\n  \"items\": [\n    {\n      \"result_id\": 1,\n      \"run_id\": 4920,\n      \"case_id\": 4,\n      \"status\": \"passed\",\n      \"end_time\": \"2026-09-29\"\n    }\n  ]\n}\n```",
+  "verdict": "ok",
+  "recordedAt": "2026-12-15T13:26:47.613Z",
+  "model": "claude-haiku-4-5"
+}
