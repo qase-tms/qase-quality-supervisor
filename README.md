@@ -313,6 +313,7 @@ which is the part that degrades.
 │   ├── check-version-sync.sh  # asserts every copy of the version agrees
 │   ├── set-version.sh      # bumps all five copies in one command
 │   ├── build-openai-package.sh  # the ZIP for the OpenAI plugin directory
+│   ├── build-claude-directory.sh  # the branch the Claude plugin directory tracks
 │   └── release-notes.sh    # extracts a version's CHANGELOG section for a release
 ├── skills/
 │   ├── analyzing-test-coverage/
@@ -326,6 +327,7 @@ which is the part that degrades.
 ├── tests/
 │   ├── run-evals.sh        # the eval suite (see docs/evals.md); kept here, it is not for users
 │   ├── test-branding.sh
+│   ├── test-claude-directory.sh
 │   ├── test-hook-coverage.sh
 │   ├── test-hook-parity.sh
 │   ├── test-deny-destructive.sh

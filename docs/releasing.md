@@ -44,7 +44,8 @@ git push origin v0.4.0
 `.github/workflows/release.yml` takes it from there: it asserts the tag matches the
 version in the manifests, re-runs the version-sync check, extracts that version's
 `CHANGELOG.md` section, builds the OpenAI plugin package, and publishes the GitHub
-release with the package attached. Tag format is `v<version>`,
+release with the package attached. A second job then rebuilds the `claude-directory`
+branch (see [below](#updating-the-claude-plugin-directory-listing)). Tag format is `v<version>`,
 annotated, message `Quality Supervisor <version>` — matching the tags already in the
 repository.
 
@@ -101,6 +102,30 @@ first two commands and by CI.
 The full run installs and uninstalls `quality-supervisor@quality-supervisor`
 through the `claude` CLI and removes that marketplace registration on exit —
 including one you added by hand. Expect to re-add it afterwards.
+
+## Updating the Claude plugin directory listing
+
+The directory reviews every file it fetches. It refuses an update that adds an image
+the live version does not have, and it flags or refuses developer files such as the
+eval runner. So its **Tracked branch or tag** setting names `claude-directory`, a
+branch that holds only what the plugin needs at run time. `main` keeps everything.
+
+Each release rebuilds that branch from the tagged tree. The directory looks for new
+commits about every six hours; when the version passes, press **Publish update** on
+the plugin's Versions tab unless automatic publishing is on.
+
+```bash
+scripts/build-claude-directory.sh            # writes dist/claude-directory to look at
+scripts/build-claude-directory.sh --commit   # commits it to the local branch, pushes nothing
+bash tests/test-claude-directory.sh          # what must and must not ship
+```
+
+- **Do not edit `claude-directory` by hand, and never merge it into `main`.** The next
+  release overwrites the edit, and the merge would delete the tests, evals and CI.
+- **A new top-level folder does not ship until you list it** in `SHIPPED` in the
+  script. New files inside `skills/`, `agents/`, `commands/` and `references/` do.
+- **An image in a shipped folder fails the build**, in CI as well, because the
+  directory would refuse the version.
 
 ## Updating the OpenAI plugin directory listing
 
